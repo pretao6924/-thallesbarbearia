@@ -29,9 +29,10 @@
         .cd.sl{border-color:var(--accent);box-shadow:0 0 24px rgba(212,168,83,.15)}
         .cd.st{cursor:default}.cd.st:hover{transform:none;box-shadow:none}
         .ts{padding:.65rem .4rem;border:1px solid var(--border);border-radius:8px;text-align:center;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;user-select:none}
-        .ts:hover:not(.u):not(.s){border-color:var(--accent);background:rgba(212,168,83,.08)}
+        .ts:hover:not(.u):not(.s):not(.lunch){border-color:var(--accent);background:rgba(212,168,83,.08)}
         .ts.s{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
         .ts.u{background:rgba(255,255,255,.02);color:rgba(255,255,255,.15);cursor:not-allowed;text-decoration:line-through}
+        .ts.lunch{background:rgba(201,68,68,.06);color:rgba(201,68,68,.45);cursor:not-allowed;text-decoration:line-through}
         .bt{background:var(--accent);color:var(--bg);font-weight:700;padding:.8rem 1.8rem;border-radius:8px;border:none;cursor:pointer;transition:all .3s;font-size:.92rem;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:.5rem}
         .bt:hover{background:var(--accent-dk);transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,168,83,.3)}
         .bt:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
@@ -41,6 +42,7 @@
         .bd{background:rgba(201,68,68,.15);color:var(--err);border-color:rgba(201,68,68,.3)}.bd:hover{background:rgba(201,68,68,.25)}
         .fi{width:100%;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-family:'DM Sans',sans-serif;font-size:.92rem;transition:border-color .3s;outline:none}
         .fi:focus{border-color:var(--accent)}.fi::placeholder{color:var(--muted)}
+        select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237D7770' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
         input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.6);cursor:pointer}
         .sdot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;border:2px solid var(--border);color:var(--muted);transition:all .3s;flex-shrink:0}
         .sdot.a{border-color:var(--accent);color:var(--accent);background:rgba(212,168,83,.1)}
@@ -52,13 +54,13 @@
         .mbg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
         .mbg.o{display:flex;animation:fiB .25s ease}
         @keyframes fiB{from{opacity:0}to{opacity:1}}
-        .mc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:500px;width:100%;animation:mP .3s ease}
+        .mc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:500px;width:100%;animation:mP .3s ease;max-height:90vh;overflow-y:auto}
         @keyframes mP{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
         .mc-lg{max-width:680px}
         .av{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:#fff;border:3px solid var(--border);transition:border-color .3s;flex-shrink:0}
         .cd.sl .av{border-color:var(--accent)}
         .bgg{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-        .bgd{background:rgba(212,168,83,.15);color:var(--accent)}.bgn{background:rgba(62,163,78,.15);color:var(--ok)}.brd{background:rgba(201,68,68,.15);color:var(--err)}
+        .bgd{background:rgba(212,168,83,.15);color:var(--accent)}.bgn{background:rgba(62,163,78,.15);color:var(--ok)}.brd{background:rgba(201,68,68,.15);color:var(--err)}.bgb{background:rgba(74,122,217,.15);color:#4A7AD9}
         .star{color:var(--accent);font-size:.65rem}
         .pf{position:fixed;border-radius:50%;background:var(--accent);pointer-events:none;opacity:0;animation:pfl linear infinite}
         @keyframes pfl{0%{opacity:0;transform:translateY(0) scale(0)}8%{opacity:.2;transform:scale(1)}85%{opacity:.06}100%{opacity:0;transform:translateY(-100vh) scale(.5)}}
@@ -76,29 +78,29 @@
         .login-gate{text-align:center;max-width:420px;margin:0 auto;padding:3rem 0}
         .login-gate-icon{width:80px;height:80px;border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;background:rgba(212,168,83,.08);border:2px solid var(--border)}
         .login-gate-form{max-width:340px;margin:1.5rem auto 0}
-        .login-gate-form .space-y-3>*+*{margin-top:.75rem}
         .info-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}.info-row:last-child{border-bottom:none}
-        /* Certificado */
         .cert{background:linear-gradient(145deg,#1a1810 0%,#1e1b14 50%,#1a1810 100%);border:2px solid var(--accent);border-radius:12px;padding:2rem 1.5rem;position:relative;text-align:center;overflow:hidden}
         .cert::before{content:'';position:absolute;inset:8px;border:1px solid rgba(212,168,83,.25);border-radius:8px;pointer-events:none}
         .cert::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
         .cert-cr{position:absolute;width:24px;height:24px}.cert-cr.tl{top:14px;left:14px;border-top:2px solid var(--accent);border-left:2px solid var(--accent)}.cert-cr.tr{top:14px;right:14px;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}.cert-cr.bl{bottom:14px;left:14px;border-bottom:2px solid var(--accent);border-left:2px solid var(--accent)}.cert-cr.br{bottom:14px;right:14px;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent)}
         .cert-seal{width:56px;height:56px;border-radius:50%;border:2px solid var(--accent);display:inline-flex;align-items:center;justify-content:center;margin-top:1rem;background:rgba(212,168,83,.08)}
-        /* Admin */
         .admin-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;text-align:center;transition:border-color .3s}
         .admin-stat:hover{border-color:rgba(212,168,83,.2)}
         .admin-cl{display:flex;align-items:center;gap:.75rem;padding:1rem;border-radius:10px;border:1px solid var(--border);background:var(--card);transition:all .3s}
         .admin-cl:hover{border-color:rgba(212,168,83,.15)}
         .admin-cl-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;background:var(--accent);color:var(--bg);flex-shrink:0}
-        @media(max-width:768px){.tg{grid-template-columns:repeat(3,1fr)!important}.bgg2{grid-template-columns:1fr!important}.sg{grid-template-columns:1fr 1fr!important}.pg{grid-template-columns:1fr!important}.nw{gap:.1rem!important;flex-wrap:wrap;justify-content:center}.nb{font-size:.72rem!important;padding:.4rem .5rem!important}.mc{padding:1.5rem}.stats-grid{grid-template-columns:1fr!important}.cli-btn span.cli-name{display:none}.header-row{flex-direction:column;align-items:center!important;gap:.5rem!important}.admin-stats{grid-template-columns:1fr 1fr!important}.cert{padding:1.5rem 1rem}}
-        @media(max-width:480px){.sg{grid-template-columns:1fr!important}.admin-stats{grid-template-columns:1fr!important}}
+        .fin-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;transition:border-color .3s}
+        .fin-card:hover{border-color:rgba(212,168,83,.2)}
+        .fin-bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:.5rem}
+        .fin-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+        @media(max-width:768px){.tg{grid-template-columns:repeat(3,1fr)!important}.bgg2{grid-template-columns:1fr!important}.sg{grid-template-columns:1fr 1fr!important}.nw{gap:.1rem!important;flex-wrap:wrap;justify-content:center}.nb{font-size:.72rem!important;padding:.4rem .5rem!important}.mc{padding:1.5rem}.stats-grid{grid-template-columns:1fr!important}.cli-btn span.cli-name{display:none}.header-row{flex-direction:column;align-items:center!important;gap:.5rem!important}.admin-stats{grid-template-columns:1fr 1fr!important}.cert{padding:1.5rem 1rem}.fin-grid-3{grid-template-columns:1fr!important}.fin-grid-4{grid-template-columns:1fr 1fr!important}}
+        @media(max-width:480px){.sg{grid-template-columns:1fr!important}.admin-stats{grid-template-columns:1fr!important}.fin-grid-4{grid-template-columns:1fr!important}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
     </style>
 </head>
 <body>
     <div class="bg-atmo"></div><div class="noise"></div><div id="pc"></div>
     <div id="toast" class="tst" role="alert" aria-live="polite"></div>
-
     <header>
         <div class="max-w-5xl mx-auto px-4 pt-7 pb-4">
             <div class="header-row flex items-start justify-between mb-1">
@@ -116,289 +118,419 @@
                 <div id="client-area" class="au2" style="min-width:120px;display:flex;justify-content:flex-end"></div>
             </div>
         </div>
-        <nav class="max-w-5xl mx-auto px-4 pb-4 flex justify-center flex-wrap gap-1 nw" role="navigation">
+        <nav id="main-nav" class="max-w-5xl mx-auto px-4 pb-4 flex justify-center flex-wrap gap-1 nw" role="navigation">
             <button class="nb on" data-s="agendar" onclick="go('agendar')"><i class="fa-solid fa-hand-scissors mr-1"></i>Servicos</button>
             <button class="nb" data-s="assinaturas" onclick="go('assinaturas')"><i class="fa-solid fa-crown mr-1"></i>Assinaturas</button>
             <button class="nb" data-s="meushorarios" onclick="go('meushorarios')"><i class="fa-regular fa-clock mr-1"></i>Meus Horarios</button>
             <button class="nb" data-s="barbeiro" onclick="go('barbeiro')"><i class="fa-solid fa-user-gear mr-1"></i>Area Barbeiro</button>
         </nav>
     </header>
-
     <main class="max-w-4xl mx-auto px-4 py-8">
         <section id="s-agendar" class="ps on"><div id="wiz"></div></section>
         <section id="s-assinaturas" class="ps"><div id="sub-c"></div></section>
         <section id="s-meushorarios" class="ps"><div id="bk-c"></div></section>
         <section id="s-barbeiro" class="ps"><div id="bar-c"></div></section>
+        <section id="s-financeiro" class="ps"><div id="fin-c"></div></section>
     </main>
-
     <div id="modal" class="mbg" role="dialog" aria-modal="true"><div class="mc" id="mc"></div></div>
+<script>
+/* ============ DADOS ============ */
+var SVCS=[
+    {id:'cabelo',nm:'Cabelo',pr:40,ps:null,ic:'fa-scissors',ds:'Corte personalizado com acabamento impecavel',du:'30 min'},
+    {id:'barba',nm:'Barba',pr:20,ps:null,ic:'fa-hand-scissors',ds:'Modelagem e acabamento com navalha',du:'25 min'},
+    {id:'bigode',nm:'Bigode',pr:10,ps:5,ic:'fa-scissors',ds:'Aparar e modelar com precisao',du:'15 min'},
+    {id:'sombrancelha',nm:'Sombrancelha',pr:15,ps:10,ic:'fa-eye',ds:'Design e limpeza masculina',du:'10 min'},
+    {id:'luzes',nm:'Luzes',pr:70,ps:60,ic:'fa-wand-magic-sparkles',ds:'Mechas iluminadas com tecnica profissional',du:'60 min'},
+    {id:'hidratacao',nm:'Hidratacao',pr:20,ps:15,ic:'fa-droplet',ds:'Tratamento profundo para fios ressecados',du:'20 min'},
+    {id:'pig_bigode',nm:'Pigmentacao Bigode',pr:10,ps:5,ic:'fa-paintbrush',ds:'Coloracao e definicao do bigode',du:'15 min'},
+    {id:'pig_barba',nm:'Pigmentacao Barba',pr:20,ps:15,ic:'fa-paintbrush',ds:'Coloracao uniforme da barba',du:'20 min'},
+    {id:'pig_cabelo',nm:'Pigmentacao Cabelo',pr:25,ps:20,ic:'fa-paintbrush',ds:'Coloracao capilar profissional',du:'40 min'}
+];
+var PLANS=[
+    {id:'cabelo_m',nm:'So Cabelo',pr:75,sv:['cabelo'],ds:'1 corte por mes com horario prioritario'},
+    {id:'cabelo_barba_m',nm:'Cabelo + Barba',pr:115,sv:['cabelo','barba'],ds:'1 corte + 1 barba por mes com prioridade',ft:true}
+];
+var BARBS=[
+    {id:'joao',nm:'Joao',cl:'#D4A853',in:'J',pw:'1234',lunchS:'12:30',lunchE:'13:30'},
+    {id:'thalles',nm:'Thalles',cl:'#B85C5C',in:'TH',pw:'1404',lunchS:'13:00',lunchE:'14:00'},
+    {id:'thiago',nm:'Thiago',cl:'#C07832',in:'T',pw:'3102',lunchS:'12:00',lunchE:'13:00'}
+];
+var SLOTS=[];
+(function(){for(var h=9;h<20;h++){SLOTS.push(String(h).padStart(2,'0')+':00');SLOTS.push(String(h).padStart(2,'0')+':30')}})();
 
-    <script>
-    var SVCS=[
-        {id:'cabelo',nm:'Cabelo',pr:40,ps:null,ic:'fa-scissors',ds:'Corte personalizado com acabamento impecavel',du:'30 min'},
-        {id:'barba',nm:'Barba',pr:20,ps:null,ic:'fa-hand-scissors',ds:'Modelagem e acabamento com navalha',du:'25 min'},
-        {id:'bigode',nm:'Bigode',pr:10,ps:5,ic:'fa-scissors',ds:'Aparar e modelar com precisao',du:'15 min'},
-        {id:'sombrancelha',nm:'Sombrancelha',pr:15,ps:10,ic:'fa-eye',ds:'Design e limpeza masculina',du:'10 min'},
-        {id:'luzes',nm:'Luzes',pr:70,ps:60,ic:'fa-wand-magic-sparkles',ds:'Mechas iluminadas com tecnica profissional',du:'60 min'},
-        {id:'hidratacao',nm:'Hidratacao',pr:20,ps:15,ic:'fa-droplet',ds:'Tratamento profundo para fios ressecados',du:'20 min'},
-        {id:'pig_bigode',nm:'Pigmentacao Bigode',pr:10,ps:5,ic:'fa-paintbrush',ds:'Coloracao e definicao do bigode',du:'15 min'},
-        {id:'pig_barba',nm:'Pigmentacao Barba',pr:20,ps:15,ic:'fa-paintbrush',ds:'Coloracao uniforme da barba',du:'20 min'},
-        {id:'pig_cabelo',nm:'Pigmentacao Cabelo',pr:25,ps:20,ic:'fa-paintbrush',ds:'Coloracao capilar profissional',du:'40 min'}
-    ];
-    var PLANS=[
-        {id:'cabelo_m',nm:'So Cabelo',pr:75,sv:['cabelo'],ds:'1 corte por mes com horario prioritario'},
-        {id:'cabelo_barba_m',nm:'Cabelo + Barba',pr:115,sv:['cabelo','barba'],ds:'1 corte + 1 barba por mes com prioridade',ft:true}
-    ];
-    var BARBS=[
-        {id:'joao',nm:'Joao',cl:'#D4A853',in:'J',pw:'1234'},
-        {id:'thalles',nm:'Thalles',cl:'#B85C5C',in:'TH',pw:'1404'},
-        {id:'thiago',nm:'Thiago',cl:'#C07832',in:'T',pw:'3102'}
-    ];
-    var SLOTS=[];
-    (function(){for(var h=9;h<20;h++){SLOTS.push(String(h).padStart(2,'0')+':00');SLOTS.push(String(h).padStart(2,'0')+':30')}})();
+var books=[],users=[],subs=[],cur='agendar',step=1,TOTAL_STEPS=4;
+var dr={sv:[],barber:null,date:null,time:null};
+var bs={logged:null,date:null,finTab:'geral'};
+var clientSession=null;
 
-    var books=[],users=[],subs=[],cur='agendar',step=1,TOTAL_STEPS=4;
-    var dr={sv:[],barber:null,date:null,time:null};
-    var bs={logged:null,date:null};
-    var clientSession=null;
+/* ============ PERSISTENCIA ============ */
+function save(){try{localStorage.setItem('tb_b3',JSON.stringify(books));localStorage.setItem('tb_u3',JSON.stringify(users));localStorage.setItem('tb_subs3',JSON.stringify(subs))}catch(e){}}
+function load(){
+    try{books=JSON.parse(localStorage.getItem('tb_b3'))||[];users=JSON.parse(localStorage.getItem('tb_u3'))||[];subs=JSON.parse(localStorage.getItem('tb_subs3'))||[]}catch(e){books=[];users=[];subs=[]}
+    if(!Array.isArray(books))books=[];if(!Array.isArray(users))users=[];if(!Array.isArray(subs))subs=[];
+    for(var i=0;i<users.length;i++){var u=users[i];if(u.cpf===undefined)u.cpf='';if(u.credits===undefined)u.credits=0;if(u.discounts===undefined)u.discounts=[];if(u.registeredAt===undefined)u.registeredAt=new Date().toISOString()}
+    try{['tb_b','tb_u','tb_subs','tb_s','tb_b2','tb_u2','tb_subs2'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+}
 
-    function save(){try{localStorage.setItem('tb_b',JSON.stringify(books));localStorage.setItem('tb_u',JSON.stringify(users));localStorage.setItem('tb_subs',JSON.stringify(subs))}catch(e){}}
-    function load(){
-        try{books=JSON.parse(localStorage.getItem('tb_b'))||[];users=JSON.parse(localStorage.getItem('tb_u'))||[];subs=JSON.parse(localStorage.getItem('tb_subs'))||[]}catch(e){books=[];users=[];subs=[]}
-        if(!Array.isArray(books))books=[];if(!Array.isArray(users))users=[];if(!Array.isArray(subs))subs=[];
-        /* Migracao: se existia sub antigo global, descarta */
-        try{var old=localStorage.getItem('tb_s');if(old)localStorage.removeItem('tb_s')}catch(e){}
-    }
+/* ============ HELPERS ============ */
+function gS(id){for(var i=0;i<SVCS.length;i++)if(SVCS[i].id===id)return SVCS[i];return null}
+function gB(id){for(var i=0;i<BARBS.length;i++)if(BARBS[i].id===id)return BARBS[i];return null}
+function gP(id){for(var i=0;i<PLANS.length;i++)if(PLANS[i].id===id)return PLANS[i];return null}
+function gUser(un){for(var i=0;i<users.length;i++)if(users[i].username===un)return users[i];return null}
+function gUserByCPF(cpf){cpf=cpf.replace(/\D/g,'');for(var i=0;i<users.length;i++)if((users[i].cpf||'').replace(/\D/g,'')===cpf)return users[i];return null}
+function gBarbByLogin(un){for(var i=0;i<BARBS.length;i++)if(BARBS[i].id===un.toLowerCase())return BARBS[i];return null}
+function getActiveSub(un){for(var i=0;i<subs.length;i++)if(subs[i].client===un&&subs[i].active)return subs[i];return null}
+function getSubSvIds(){var s=getActiveSub(clientSession);return s?s.sv:[]}
+function fmtD(d){if(!d)return'';var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function fmtDS(d){if(!d)return'';var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function fmtISO(iso){if(!iso)return'—';return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function maxDateStr(){var d=new Date();d.setDate(d.getDate()+30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function isPastSlot(t,ds){if(ds!==todayStr())return false;var n=new Date(),p=t.split(':');return n.getHours()>+p[0]||(n.getHours()===+p[0]&&n.getMinutes()>=+p[1])}
+function isSlotTaken(bid,ds,t){for(var i=0;i<books.length;i++){var b=books[i];if(b.barber===bid&&b.date===ds&&b.time===t&&b.status!=='cancelado')return true}return false}
+function isLunchTime(bid,t){var b=gB(bid);if(!b)return false;return t>=b.lunchS&&t<b.lunchE}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function calcExtrasTotal(svIds){var si=getSubSvIds(),t=0;for(var i=0;i<svIds.length;i++){var sv=gS(svIds[i]);if(sv&&si.indexOf(sv.id)<0)t+=sv.pr}return t}
+function buildSvcPrices(svIds){var si=getSubSvIds(),m={};for(var i=0;i<svIds.length;i++){var sv=gS(svIds[i]);if(sv)m[sv.id]=si.indexOf(sv.id)>-1?0:sv.pr}return m}
+function maskPhone(el){var v=el.value.replace(/\D/g,'').slice(0,11);if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length>0)v='('+v;el.value=v}
+function maskCPF(el){var v=el.value.replace(/\D/g,'').slice(0,11);if(v.length>9)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);else if(v.length>6)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);else if(v.length>3)v=v.slice(0,3)+'.'+v.slice(3);el.value=v}
+function validCPF(c){c=c.replace(/\D/g,'');if(c.length!==11)return false;if(/^(\d)\1{10}$/.test(c))return false;var s=0;for(var i=0;i<9;i++)s+=+c[i]*(10-i);var r=11-(s%11);if(r>=10)r=0;if(r!==+c[9])return false;s=0;for(var i=0;i<10;i++)s+=+c[i]*(11-i);r=11-(s%11);if(r>=10)r=0;return r===+c[10]}
 
-    function gS(id){for(var i=0;i<SVCS.length;i++){if(SVCS[i].id===id)return SVCS[i]}return null}
-    function gB(id){for(var i=0;i<BARBS.length;i++){if(BARBS[i].id===id)return BARBS[i]}return null}
-    function gP(id){for(var i=0;i<PLANS.length;i++){if(PLANS[i].id===id)return PLANS[i]}return null}
-    function gUser(un){for(var i=0;i<users.length;i++){if(users[i].username===un)return users[i]}return null}
-    function gBarbByLogin(un){for(var i=0;i<BARBS.length;i++){if(BARBS[i].id===un.toLowerCase())return BARBS[i]}return null}
-    function getActiveSub(un){for(var i=0;i<subs.length;i++){if(subs[i].client===un&&subs[i].active)return subs[i]}return null}
-    function hasSub(){return clientSession?getActiveSub(clientSession)!==null:false}
-    function getSubSvIds(){var s=getActiveSub(clientSession);return s?s.sv:[]}
-    function fmtD(d){if(!d)return'';var p=d.split('-');return new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2])).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-    function fmtDS(d){if(!d)return'';var p=d.split('-');return new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2])).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})}
-    function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-    function maxDateStr(){var d=new Date();d.setDate(d.getDate()+30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-    function isPastSlot(t,ds){if(ds!==todayStr())return false;var n=new Date(),p=t.split(':'),h=parseInt(p[0]),m=parseInt(p[1]);return n.getHours()>h||(n.getHours()===h&&n.getMinutes()>=m)}
-    function isSlotTaken(bid,ds,t){for(var i=0;i<books.length;i++){var b=books[i];if(b.barber===bid&&b.date===ds&&b.time===t&&b.status!=='cancelado')return true}return false}
-    function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-    function calcExtrasTotal(svIds){var subIds=getSubSvIds(),total=0;for(var i=0;i<svIds.length;i++){var sv=gS(svIds[i]);if(!sv)continue;if(subIds.indexOf(sv.id)>-1)continue;total+=sv.pr}return total}
-    function buildSvcPrices(svIds){var subIds=getSubSvIds(),map={};for(var i=0;i<svIds.length;i++){var sv=gS(svIds[i]);if(!sv)continue;if(subIds.indexOf(sv.id)>-1)map[sv.id]=0;else map[sv.id]=sv.pr}return map}
-    function maskPhone(el){var v=el.value.replace(/\D/g,'').slice(0,11);if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length>0)v='('+v;el.value=v}
+/* ============ TOAST / MODAL ============ */
+var toastTm=null;
+function toast(msg,type){type=type||'info';var el=document.getElementById('toast'),cls={success:'tok',error:'ter',info:'tin'},ico={success:'fa-circle-check',error:'fa-circle-xmark',info:'fa-circle-info'};el.className='tst '+(cls[type]||'tin');el.innerHTML='<i class="fa-solid '+(ico[type]||ico.info)+'"></i><span>'+msg+'</span>';clearTimeout(toastTm);requestAnimationFrame(function(){el.classList.add('sh')});toastTm=setTimeout(function(){el.classList.remove('sh')},3500)}
+function mod(h){document.getElementById('mc').innerHTML=h;document.getElementById('modal').classList.add('o')}
+function hMod(){document.getElementById('mc').classList.remove('mc-lg');document.getElementById('modal').classList.remove('o')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')hMod()});
 
-    var toastTimer=null;
-    function toast(msg,type){type=type||'info';var el=document.getElementById('toast');var cls={success:'tok',error:'ter',info:'tin'};var ico={success:'fa-circle-check',error:'fa-circle-xmark',info:'fa-circle-info'};el.className='tst '+(cls[type]||cls.info);el.innerHTML='<i class="fa-solid '+(ico[type]||ico.info)+'"></i><span>'+msg+'</span>';clearTimeout(toastTimer);requestAnimationFrame(function(){el.classList.add('sh')});toastTimer=setTimeout(function(){el.classList.remove('sh')},3500)}
-    function mod(html){document.getElementById('mc').innerHTML=html;document.getElementById('modal').classList.add('o')}
-    function hMod(){document.getElementById('modal').classList.remove('o')}
-    document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')hMod()});
+/* ============ NAVEGACAO ============ */
+function updateNav(){var nav=document.getElementById('main-nav'),ex=document.getElementById('nav-fin');if(bs.logged==='thalles'){if(!ex){var b=document.createElement('button');b.className='nb';b.id='nav-fin';b.dataset.s='financeiro';b.innerHTML='<i class="fa-solid fa-chart-pie mr-1"></i>Financeiro';b.onclick=function(){go('financeiro')};nav.appendChild(b)}}else{if(ex)ex.remove()}}
+function go(s){cur=s;document.querySelectorAll('.ps').forEach(function(e){e.classList.remove('on')});var sec=document.getElementById('s-'+s);if(sec)sec.classList.add('on');document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});switch(s){case'agendar':renderWiz();break;case'assinaturas':renderSubs();break;case'meushorarios':renderMH();break;case'barbeiro':renderBarb();break;case'financeiro':renderFin();break}}
 
-    /* ===== LOGIN GATES ===== */
-    function clientGateHTML(){return '<div class="login-gate"><div class="login-gate-icon"><i class="fa-solid fa-lock text-3xl" style="color:var(--accent)"></i></div><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Acesso Restrito</h2><p style="color:var(--muted)">Faca login para acessar o sistema</p><div class="login-gate-form space-y-3"><div><input type="text" class="fi" id="gate-user" placeholder="Nome de usuario" autocomplete="username"></div><div><input type="password" class="fi" id="gate-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')gateLogin()"></div><button class="bt w-full justify-center" onclick="gateLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-sm" style="color:var(--muted)">Nao tem conta? <button class="tab-link" onclick="gateRegister()">Criar agora</button></p></div></div>'}
-    function barbGateHTML(){return '<div class="login-gate"><div class="login-gate-icon"><i class="fa-solid fa-user-gear text-3xl" style="color:var(--accent)"></i></div><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Area do Barbeiro</h2><p style="color:var(--muted)">Acesse com suas credenciais</p><div class="login-gate-form space-y-3"><div><input type="text" class="fi" id="barb-gate-user" placeholder="Nome de usuario" autocomplete="username"></div><div><input type="password" class="fi" id="barb-gate-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')barbGateLogin()"></div><button class="bt w-full justify-center" onclick="barbGateLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-xs mt-3" style="color:var(--muted)"><i class="fa-solid fa-shield-halved mr-1"></i>Acesso exclusivo para barbeiros</p></div></div>'}
+/* ============ GATES ============ */
+function clientGateHTML(){return '<div class="login-gate"><div class="login-gate-icon"><i class="fa-solid fa-lock text-3xl" style="color:var(--accent)"></i></div><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Acesso Restrito</h2><p style="color:var(--muted)">Faca login para acessar o sistema</p><div class="login-gate-form" style="display:flex;flex-direction:column;gap:.75rem"><div><input type="text" class="fi" id="gate-user" placeholder="Nome de usuario" autocomplete="username"></div><div><input type="password" class="fi" id="gate-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')gateLogin()"></div><button class="bt w-full justify-center" onclick="gateLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-sm" style="color:var(--muted)">Nao tem conta? <button class="tab-link" onclick="gateRegister()">Criar agora</button></p><p class="text-sm"><button class="tab-link" onclick="forgotPwd()"><i class="fa-solid fa-key mr-1" style="font-size:.75rem"></i>Esqueci minha senha</button></p></div></div>'}
+function barbGateHTML(){return '<div class="login-gate"><div class="login-gate-icon"><i class="fa-solid fa-user-gear text-3xl" style="color:var(--accent)"></i></div><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Area do Barbeiro</h2><p style="color:var(--muted)">Acesse com suas credenciais</p><div class="login-gate-form" style="display:flex;flex-direction:column;gap:.75rem"><div><input type="text" class="fi" id="barb-gate-user" placeholder="Nome de usuario" autocomplete="username"></div><div><input type="password" class="fi" id="barb-gate-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')barbLogin()"></div><button class="bt w-full justify-center" onclick="barbLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-xs mt-3" style="color:var(--muted)"><i class="fa-solid fa-shield-halved mr-1"></i>Acesso exclusivo para barbeiros</p></div></div>'}
 
-    function gateLogin(){var user=document.getElementById('gate-user').value.trim().toLowerCase(),pass=document.getElementById('gate-pass').value;if(!user){toast('Preencha o usuario','error');return}if(!pass){toast('Preencha a senha','error');return}var u=gUser(user);if(!u){toast('Usuario nao encontrado','error');return}if(u.password!==pass){toast('Senha incorreta','error');var el=document.getElementById('gate-pass');if(el){el.value='';el.focus()}return}clientSession=user;save();renderClientArea();toast('Bem-vindo, '+u.name+'!','success');go(cur)}
-    function barbGateLogin(){var user=document.getElementById('barb-gate-user').value.trim().toLowerCase(),pass=document.getElementById('barb-gate-pass').value;if(!user||!pass){toast('Preencha todos os campos','error');return}var b=gBarbByLogin(user);if(!b){toast('Barbeiro nao encontrado','error');return}if(b.pw!==pass){toast('Senha incorreta','error');var el=document.getElementById('barb-gate-pass');if(el){el.value='';el.focus()}return}bs.logged=b.id;bs.date=null;toast('Bem-vindo, '+b.nm+'!','success');renderBarbeiro()}
+/* ============ ESQUECI SENHA ============ */
+function forgotPwd(){
+    mod('<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-key text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Recuperar Senha</h2><p class="text-xs mt-1" style="color:var(--muted)">Informe seu CPF para identificar sua conta</p></div><div id="fp-s1" style="display:flex;flex-direction:column;gap:.75rem"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">CPF</label><input type="text" class="fi" id="fp-cpf" placeholder="000.000.000-00" oninput="maskCPF(this)" onkeydown="if(event.key===\'Enter\')fpLookup()"></div><button class="bt w-full justify-center" onclick="fpLookup()"><i class="fa-solid fa-search"></i> Buscar</button></div><div id="fp-s2" style="display:none"></div><p class="text-center text-sm" style="color:var(--muted)"><button class="tab-link" onclick="hMod();go(cur)">Voltar ao login</button></p>');
+    setTimeout(function(){var el=document.getElementById('fp-cpf');if(el)el.focus()},100);
+}
+function fpLookup(){
+    var cpf=document.getElementById('fp-cpf').value.trim();
+    if(!cpf||cpf.replace(/\D/g,'').length<11){toast('Preencha o CPF completo','error');return}
+    if(!validCPF(cpf)){toast('CPF invalido','error');return}
+    var u=gUserByCPF(cpf);if(!u){toast('Nenhuma conta com este CPF','error');return}
+    var masked=u.name.charAt(0)+'*'.repeat(Math.max(1,u.name.length-2))+u.name.charAt(u.name.length-1);
+    document.getElementById('fp-s1').style.display='none';
+    var s2=document.getElementById('fp-s2');s2.style.display='flex';s2.style.flexDirection='column';s2.style.gap='.75rem';
+    s2.innerHTML='<div class="cd st" style="padding:.8rem"><p class="text-xs mb-1" style="color:var(--muted)">Conta encontrada</p><p class="font-bold">'+esc(masked)+'</p><p class="text-xs" style="color:var(--muted)">@'+esc(u.username)+'</p></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirme seu telefone</label><input type="tel" class="fi" id="fp-ph" placeholder="(00) 00000-0000" oninput="maskPhone(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nova senha</label><input type="password" class="fi" id="fp-np" placeholder="Minimo 4 caracteres"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirmar nova senha</label><input type="password" class="fi" id="fp-np2" placeholder="Repita" onkeydown="if(event.key===\'Enter\')fpReset()"></div><button class="bt w-full justify-center" onclick="fpReset()"><i class="fa-solid fa-check"></i> Redefinir</button>';
+}
+function fpReset(){
+    var cpf=document.getElementById('fp-cpf').value.trim(),ph=document.getElementById('fp-ph').value.trim(),np=document.getElementById('fp-np').value,np2=document.getElementById('fp-np2').value;
+    var u=gUserByCPF(cpf);if(!u)return;
+    if(!ph||ph.replace(/\D/g,'').length<10){toast('Telefone invalido','error');return}
+    if((u.phone||'').replace(/\D/g,'')!==ph.replace(/\D/g,'')){toast('Telefone nao confere','error');return}
+    if(!np||np.length<4){toast('Senha: minimo 4 caracteres','error');return}
+    if(np!==np2){toast('Senhas nao conferem','error');return}
+    u.password=np;save();hMod();toast('Senha redefinida com sucesso!','success');go(cur);
+}
 
-    function gateRegister(){
-        var h='<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-user-plus text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Criar Conta</h2></div><div class="space-y-3 mb-5"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome completo</label><input type="text" class="fi" id="rg-name" placeholder="Seu nome"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome de usuario</label><input type="text" class="fi" id="rg-user" placeholder="seu_usuario"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Telefone</label><input type="tel" class="fi" id="rg-phone" placeholder="(00) 00000-0000" oninput="maskPhone(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Senha</label><input type="password" class="fi" id="rg-pass" placeholder="Minimo 4 caracteres"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirmar senha</label><input type="password" class="fi" id="rg-pass2" placeholder="Repita a senha" onkeydown="if(event.key===\'Enter\')doGateRegister()"></div></div><button class="bt w-full justify-center mb-4" onclick="doGateRegister()"><i class="fa-solid fa-user-plus"></i> Criar Conta</button><p class="text-center text-sm" style="color:var(--muted)">Ja tem conta? <button class="tab-link" onclick="hMod();go(cur)">Fazer login</button></p>';
-        mod(h);setTimeout(function(){var el=document.getElementById('rg-name');if(el)el.focus()},100);
-    }
-    function doGateRegister(){
-        var name=document.getElementById('rg-name').value.trim(),user=document.getElementById('rg-user').value.trim().toLowerCase(),phone=document.getElementById('rg-phone').value.trim(),pass=document.getElementById('rg-pass').value,pass2=document.getElementById('rg-pass2').value;
-        if(!name){toast('Preencha seu nome','error');return}if(!user){toast('Preencha o usuario','error');return}if(user.length<3){toast('Usuario: minimo 3 caracteres','error');return}if(/[^a-z0-9_.]/.test(user)){toast('Usuario: apenas letras, numeros, _ ou .','error');return}if(!phone||phone.replace(/\D/g,'').length<10){toast('Telefone invalido','error');return}if(!pass||pass.length<4){toast('Senha: minimo 4 caracteres','error');return}if(pass!==pass2){toast('Senhas nao conferem','error');return}if(gUser(user)||gBarbByLogin(user)){toast('Usuario ja em uso','error');return}
-        users.push({username:user,name:name,password:pass,phone:phone});var pd=phone.replace(/\D/g,'');for(var i=0;i<books.length;i++){if(!books[i].client&&(books[i].phone||'').replace(/\D/g,'')===pd)books[i].client=user}
-        save();clientSession=user;hMod();renderClientArea();toast('Bem-vindo, '+name+'!','success');go(cur);
-    }
+/* ============ LOGIN ============ */
+function gateLogin(){
+    var user=document.getElementById('gate-user').value.trim().toLowerCase(),pass=document.getElementById('gate-pass').value;
+    if(!user){toast('Preencha o usuario','error');return}if(!pass){toast('Preencha a senha','error');return}
+    var u=gUser(user);if(!u){toast('Usuario nao encontrado','error');return}
+    if(u.password!==pass){toast('Senha incorreta','error');var el=document.getElementById('gate-pass');if(el){el.value='';el.focus()}return}
+    clientSession=user;renderCA();toast('Bem-vindo, '+u.name+'!','success');go(cur);
+}
+function showLoginModal(){
+    mod('<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-user text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Entrar</h2></div><div style="display:flex;flex-direction:column;gap:.75rem"><div><input type="text" class="fi" id="cl-user" placeholder="Usuario" autocomplete="username"></div><div><input type="password" class="fi" id="cl-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doCL()"></div></div><button class="bt w-full justify-center mb-4" onclick="doCL()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-center text-sm" style="color:var(--muted)">Nao tem conta? <button class="tab-link" onclick="gateRegister()">Criar agora</button></p><p class="text-center text-sm mt-2"><button class="tab-link" onclick="forgotPwd()"><i class="fa-solid fa-key mr-1" style="font-size:.75rem"></i>Esqueci minha senha</button></p>');
+    setTimeout(function(){var el=document.getElementById('cl-user');if(el)el.focus()},100);
+}
+function doCL(){
+    var user=document.getElementById('cl-user').value.trim().toLowerCase(),pass=document.getElementById('cl-pass').value;
+    if(!user||!pass){toast('Preencha todos os campos','error');return}
+    var u=gUser(user);if(!u){toast('Usuario nao encontrado','error');return}
+    if(u.password!==pass){toast('Senha incorreta','error');return}
+    clientSession=user;save();hMod();renderCA();toast('Bem-vindo, '+u.name+'!','success');go(cur);
+}
+function barbLogin(){
+    var user=document.getElementById('barb-gate-user').value.trim().toLowerCase(),pass=document.getElementById('barb-gate-pass').value;
+    if(!user||!pass){toast('Preencha todos os campos','error');return}
+    var b=gBarbByLogin(user);if(!b){toast('Barbeiro nao encontrado','error');return}
+    if(b.pw!==pass){toast('Senha incorreta','error');return}
+    bs.logged=b.id;bs.date=null;updateNav();toast('Bem-vindo, '+b.nm+'!','success');renderBarb();
+}
 
-    /* ===== CLIENTE HEADER ===== */
-    function renderClientArea(){var c=document.getElementById('client-area');if(clientSession){var u=gUser(clientSession);c.innerHTML='<button class="cli-btn" onclick="showClientMenu()"><div class="cli-av">'+(u?u.name.charAt(0).toUpperCase():'?')+'</div><span class="cli-name">'+escHtml(u?u.name:'')+'</span></button>'}else{c.innerHTML='<button class="cli-btn" onclick="showLoginModal()"><i class="fa-regular fa-user" style="font-size:.9rem"></i><span class="cli-name">Entrar</span></button>'}}
+/* ============ CADASTRO COM CPF ============ */
+function gateRegister(){
+    mod('<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-user-plus text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Criar Conta</h2><p class="text-xs mt-1" style="color:var(--muted)">O CPF sera usado como identificador unico</p></div><div style="display:flex;flex-direction:column;gap:.75rem"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome completo</label><input type="text" class="fi" id="rg-name" placeholder="Seu nome"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">CPF <span style="color:var(--err)">*</span></label><input type="text" class="fi" id="rg-cpf" placeholder="000.000.000-00" oninput="maskCPF(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome de usuario</label><input type="text" class="fi" id="rg-user" placeholder="seu_usuario"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Telefone</label><input type="tel" class="fi" id="rg-phone" placeholder="(00) 00000-0000" oninput="maskPhone(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Senha</label><input type="password" class="fi" id="rg-pass" placeholder="Minimo 4 caracteres"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirmar senha</label><input type="password" class="fi" id="rg-pass2" placeholder="Repita a senha" onkeydown="if(event.key===\'Enter\')doReg()"></div></div><button class="bt w-full justify-center mb-4" onclick="doReg()"><i class="fa-solid fa-user-plus"></i> Criar Conta</button><p class="text-center text-sm" style="color:var(--muted)">Ja tem conta? <button class="tab-link" onclick="hMod();go(cur)">Fazer login</button></p>');
+    setTimeout(function(){var el=document.getElementById('rg-name');if(el)el.focus()},100);
+}
+function doReg(){
+    var nm=document.getElementById('rg-name').value.trim(),cpf=document.getElementById('rg-cpf').value.trim(),un=document.getElementById('rg-user').value.trim().toLowerCase(),ph=document.getElementById('rg-phone').value.trim(),pw=document.getElementById('rg-pass').value,pw2=document.getElementById('rg-pass2').value;
+    if(!nm){toast('Preencha seu nome','error');return}
+    if(!cpf||cpf.replace(/\D/g,'').length<11){toast('Preencha o CPF completo','error');return}
+    if(!validCPF(cpf)){toast('CPF invalido','error');return}
+    if(gUserByCPF(cpf)){toast('Ja existe uma conta com este CPF','error');return}
+    if(!un){toast('Preencha o usuario','error');return}
+    if(un.length<3){toast('Usuario: minimo 3 caracteres','error');return}
+    if(/[^a-z0-9_.]/.test(un)){toast('Usuario: apenas letras, numeros, _ ou .','error');return}
+    if(!ph||ph.replace(/\D/g,'').length<10){toast('Telefone invalido','error');return}
+    if(!pw||pw.length<4){toast('Senha: minimo 4 caracteres','error');return}
+    if(pw!==pw2){toast('Senhas nao conferem','error');return}
+    if(gUser(un)||gBarbByLogin(un)){toast('Usuario ja em uso','error');return}
+    users.push({username:un,name:nm,cpf:cpf,phone:ph,password:pw,credits:0,discounts:[],registeredAt:new Date().toISOString()});
+    save();clientSession=un;hMod();renderCA();toast('Bem-vindo, '+nm+'!','success');go(cur);
+}
 
-    function showClientMenu(){
-        var u=gUser(clientSession);if(!u)return;var as=getActiveSub(clientSession);var init=u.name.charAt(0).toUpperCase();
-        var h='<div class="text-center"><div class="cli-av mx-auto mb-3" style="width:56px;height:56px;font-size:1.3rem">'+init+'</div><h3 class="fd text-lg font-bold mb-1">'+escHtml(u.name)+'</h3><p class="text-xs mb-5" style="color:var(--muted)">@'+escHtml(u.username)+'</p>';
-        h+='<div class="cd st mb-4 text-left"><div class="space-y-0"><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-user mr-2 text-xs"></i>Nome</span><span class="text-sm font-semibold">'+escHtml(u.name)+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-at mr-2 text-xs"></i>Usuario</span><span class="text-sm font-semibold">'+escHtml(u.username)+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-phone mr-2 text-xs"></i>Telefone</span><span class="text-sm font-semibold">'+escHtml(u.phone||'—')+'</span></div>';
-        if(as){var pl=gP(as.planId);h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-crown mr-2 text-xs"></i>Assinatura</span><span class="bgg bgn"><i class="fa-solid fa-circle-check" style="font-size:.5rem"></i> '+escHtml(pl?pl.nm:'')+'</span></div>'}
-        else{h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-crown mr-2 text-xs"></i>Assinatura</span><span class="text-sm" style="color:var(--muted)">Nenhuma</span></div>'}
+/* ============ CLIENTE HEADER ============ */
+function renderCA(){
+    var c=document.getElementById('client-area');
+    if(clientSession){var u=gUser(clientSession);c.innerHTML='<button class="cli-btn" onclick="showCMenu()"><div class="cli-av">'+(u?u.name.charAt(0).toUpperCase():'?')+'</div><span class="cli-name">'+esc(u?u.name:'')+'</span></button>'}
+    else{c.innerHTML='<button class="cli-btn" onclick="showLoginModal()"><i class="fa-regular fa-user" style="font-size:.9rem"></i><span class="cli-name">Entrar</span></button>'}
+}
+function showCMenu(){
+    var u=gUser(clientSession);if(!u)return;var as=getActiveSub(clientSession),init=u.name.charAt(0).toUpperCase();
+    var h='<div class="text-center"><div class="cli-av mx-auto mb-3" style="width:56px;height:56px;font-size:1.3rem">'+init+'</div><h3 class="fd text-lg font-bold mb-1">'+esc(u.name)+'</h3><p class="text-xs mb-5" style="color:var(--muted)">@'+esc(u.username)+'</p><div class="cd st mb-4 text-left"><div class="space-y-0"><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-id-card mr-2 text-xs"></i>CPF</span><span class="text-sm font-semibold">'+esc(u.cpf||'—')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-phone mr-2 text-xs"></i>Telefone</span><span class="text-sm font-semibold">'+esc(u.phone||'—')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-calendar-plus mr-2 text-xs"></i>Cadastro</span><span class="text-sm font-semibold">'+fmtISO(u.registeredAt)+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-coins mr-2 text-xs"></i>Creditos</span><span class="text-sm font-bold" style="color:var(--accent)">R$ '+Number(u.credits||0).toFixed(2)+'</span></div>';
+    if(as){var pl=gP(as.planId);h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-crown mr-2 text-xs"></i>Assinatura</span><span class="bgg bgn"><i class="fa-solid fa-circle-check" style="font-size:.5rem"></i> '+esc(pl?pl.nm:'')+'</span></div>'}
+    else{h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-crown mr-2 text-xs"></i>Assinatura</span><span class="text-sm" style="color:var(--muted)">Nenhuma</span></div>'}
+    if(u.discounts&&u.discounts.length>0)h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)"><i class="fa-solid fa-tags mr-2 text-xs"></i>Descontos</span><span class="text-sm font-semibold" style="color:var(--ok)">'+u.discounts.length+' aplicado'+(u.discounts.length!==1?'s':'')+'</span></div>';
+    h+='</div></div>';
+    if(as)h+='<button class="bo sm w-full justify-center mb-2" onclick="hMod();showCert()"><i class="fa-solid fa-certificate mr-1"></i>Ver Certificado</button>';
+    h+='<div style="display:flex;flex-direction:column;gap:.5rem"><button class="bo sm w-full justify-center" onclick="hMod();showEditProf()"><i class="fa-solid fa-pen mr-1"></i>Editar Perfil</button><button class="bo sm w-full justify-center bd" onclick="cLogout()"><i class="fa-solid fa-right-from-bracket mr-1"></i>Sair</button></div></div>';
+    mod(h);
+}
+function showEditProf(){
+    var u=gUser(clientSession);if(!u)return;
+    mod('<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-pen text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Editar Perfil</h2></div><div style="display:flex;flex-direction:column;gap:.75rem"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome completo</label><input type="text" class="fi" id="ed-name" value="'+esc(u.name)+'"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">CPF</label><input type="text" class="fi" value="'+esc(u.cpf||'')+'" disabled style="opacity:.5"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Telefone</label><input type="tel" class="fi" id="ed-ph" value="'+esc(u.phone||'')+'" oninput="maskPhone(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nova senha (vazio = manter)</label><input type="password" class="fi" id="ed-pw" placeholder="Nova senha"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirmar</label><input type="password" class="fi" id="ed-pw2" placeholder="Confirmar" onkeydown="if(event.key===\'Enter\')doEditProf()"></div></div><div style="display:flex;gap:.75rem"><button class="bo" style="flex:1;justify-content:center" onclick="showCMenu()">Cancelar</button><button class="bt" style="flex:1;justify-content:center" onclick="doEditProf()"><i class="fa-solid fa-check"></i> Salvar</button></div>');
+}
+function doEditProf(){
+    var u=gUser(clientSession);if(!u)return;var nm=document.getElementById('ed-name').value.trim(),ph=document.getElementById('ed-ph').value.trim(),pw=document.getElementById('ed-pw').value,pw2=document.getElementById('ed-pw2').value;
+    if(!nm){toast('Preencha o nome','error');return}if(!ph||ph.replace(/\D/g,'').length<10){toast('Telefone invalido','error');return}
+    if(pw&&pw.length<4){toast('Senha: minimo 4 caracteres','error');return}if(pw&&pw!==pw2){toast('Senhas nao conferem','error');return}
+    u.name=nm;u.phone=ph;if(pw)u.password=pw;save();hMod();renderCA();toast('Perfil atualizado!','success');
+}
+function cLogout(){clientSession=null;hMod();renderCA();toast('Voce saiu','info');go(cur)}
+
+/* ============ CERTIFICADO ============ */
+function showCert(){
+    var u=gUser(clientSession);if(!u)return;var as=getActiveSub(clientSession);if(!as){toast('Sem assinatura ativa','error');return}
+    var pl=gP(as.planId);if(!pl)return;var dt=as.sd?fmtD(as.sd):'';
+    var h='<div class="cert"><div class="cert-cr tl"></div><div class="cert-cr tr"></div><div class="cert-cr bl"></div><div class="cert-cr br"></div><p class="text-xs tracking-[.3em] mb-3" style="color:var(--accent)">THALLES BARBEARIA</p><h2 class="fd text-xl font-bold mb-4" style="color:var(--accent)">CERTIFICADO DE ASSINANTE</h2><div class="flex justify-center mb-4"><div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)"></div></div><p class="text-xs mb-1" style="color:var(--muted)">Certificamos que</p><h3 class="fd text-2xl font-bold my-2">'+esc(u.name)+'</h3><p class="text-xs mb-4" style="color:var(--muted)">e assinante do plano <strong style="color:var(--fg)">'+esc(pl.nm)+'</strong></p><div class="cd st mb-4" style="padding:.8rem;display:inline-block"><div class="space-y-1 text-left">';
+    for(var i=0;i<pl.sv.length;i++){var s=gS(pl.sv[i]);if(s)h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>'+s.nm+'</span></div>'}
+    h+='</div></div><p class="text-xs mb-1" style="color:var(--muted)">Desde '+dt+'</p><div class="cert-seal"><i class="fa-solid fa-crown" style="color:var(--accent);font-size:1.2rem"></i></div></div>';
+    mod(h);document.getElementById('mc').classList.add('mc-lg');
+}
+
+/* ============ WIZARD AGENDAMENTO ============ */
+function resetDr(){step=1;dr={sv:[],barber:null,date:null,time:null};var si=getSubSvIds();for(var i=0;i<si.length;i++)if(dr.sv.indexOf(si[i])<0)dr.sv.push(si[i])}
+function renderWiz(){if(!clientSession){document.getElementById('wiz').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}document.getElementById('wiz').innerHTML=rSI()+'<div id="sc">'+rSC()+'</div>'}
+function rSI(){var lb=['Servicos','Barbeiro','Data/Hora','Confirmar'],h='<div class="flex items-center justify-center mb-2">';for(var i=1;i<=4;i++){var c=i<step?'d':i===step?'a':'';h+='<div class="sdot '+c+'">'+(i<step?'<i class="fa-solid fa-check text-xs"></i>':i)+'</div>';if(i<4)h+='<div class="sln '+(i<step?'d':'')+'"></div>'}h+='</div><div class="flex justify-center">';for(var j=0;j<4;j++){h+='<div class="text-center" style="width:80px"><span class="text-xs" style="color:'+(j+1===step?'var(--accent)':'var(--muted)')+'">'+lb[j]+'</span></div>';if(j<3)h+='<div class="sln" style="visibility:hidden;margin-bottom:11px"></div>'}return h+'</div>'}
+function rSC(){return [rS1,rS2,rS3,rS4][step-1]()}
+function nS(){if(step<4){step++;renderWiz()}}function pS(){if(step>1){step--;renderWiz()}}
+
+function rS1(){
+    var si=getSubSvIds(),h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Nossos Servicos</h2><p style="color:var(--muted)">'+(si.length?'Servicos da assinatura ja inclusos':'Escolha servicos para agendar')+'</p></div><div class="max-w-2xl mx-auto grid sg gap-3 mb-6" style="grid-template-columns:1fr 1fr">';
+    for(var i=0;i<SVCS.length;i++){var sv=SVCS[i],inS=si.indexOf(sv.id)>-1,sel=dr.sv.indexOf(sv.id)>-1;
+        if(inS){h+='<div class="cd sl st"><div class="flex items-center justify-between mb-2"><i class="fa-solid '+sv.ic+'" style="color:var(--accent);font-size:1rem"></i><span class="bgg bgn"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Incluido</span></div><h3 class="font-bold text-sm mb-1">'+sv.nm+'</h3><p class="text-xs mb-3" style="color:var(--muted)">'+sv.ds+'</p><div class="flex items-center justify-between"><span class="font-bold text-sm" style="color:var(--ok)">Incluso</span><span class="text-xs" style="color:var(--muted)"><i class="fa-regular fa-clock mr-1"></i>'+sv.du+'</span></div><div class="flex justify-end mt-3"><button class="bo sm" onclick="event.stopPropagation();qB(\''+sv.id+'\')">Agendar</button></div></div>'}
+        else{var cc='cd';if(sel)cc+=' sl';h+='<div class="'+cc+'" onclick="tSv(\''+sv.id+'\')"><div class="flex items-center justify-between mb-2"><i class="fa-solid '+sv.ic+'" style="color:var(--accent);font-size:1rem"></i>';if(sel)h+='<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i>';else h+='<i class="fa-regular fa-circle" style="color:var(--muted)"></i>';h+='</div><h3 class="font-bold text-sm mb-1">'+sv.nm+'</h3><p class="text-xs mb-2" style="color:var(--muted)">'+sv.ds+'</p><div class="flex items-center justify-between"><span class="font-bold text-sm" style="color:var(--accent)">R$'+sv.pr+'</span><span class="text-xs" style="color:var(--muted)"><i class="fa-regular fa-clock mr-1"></i>'+sv.du+'</span></div><div class="flex justify-end mt-2"><button class="bo sm ml-2" onclick="event.stopPropagation();qB(\''+sv.id+'\')">Agendar</button></div></div>'}}
+    h+='</div>';var et=calcExtrasTotal(dr.sv);
+    if(et>0)h+='<div class="text-center mb-6"><span class="text-sm" style="color:var(--muted)">Total: </span><span class="font-bold text-lg" style="color:var(--accent)">R$ '+et+'</span></div>';
+    else if(dr.sv.length>0)h+='<div class="text-center mb-6"><span class="bgg bgn"><i class="fa-solid fa-crown"></i> Incluso na assinatura</span></div>';
+    h+='<div class="flex justify-end"><button class="bt" '+(dr.sv.length===0?'disabled':'')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h;
+}
+function tSv(id){if(getSubSvIds().indexOf(id)>-1)return;var idx=dr.sv.indexOf(id);if(idx>-1)dr.sv.splice(idx,1);else dr.sv.push(id);renderWiz()}
+function qB(id){resetDr();if(dr.sv.indexOf(id)<0)dr.sv.push(id);step=2;renderWiz()}
+
+function rS2(){
+    var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Escolha o Barbeiro</h2></div><div class="max-w-2xl mx-auto grid bgg2 gap-4 mb-8" style="grid-template-columns:repeat(3,1fr)">';
+    for(var i=0;i<BARBS.length;i++){var b=BARBS[i],s=dr.barber===b.id?'sl':'';
+        h+='<div class="cd '+s+' text-center" onclick="selB(\''+b.id+'\')"><div class="flex justify-center mb-3"><div class="av" style="background:linear-gradient(135deg,'+b.cl+','+b.cl+'88)">'+b.in+'</div></div><h3 class="font-bold text-lg mb-1">'+b.nm+'</h3><div class="flex justify-center gap-0.5 mb-2">';for(var j=0;j<5;j++)h+='<i class="fa-solid fa-star star"></i>';h+='</div><p class="text-xs" style="color:var(--muted)">9:00 — 20:00</p><p class="text-xs mt-1" style="color:var(--err)"><i class="fa-solid fa-utensils mr-1"></i>Almoco: '+b.lunchS+' - '+b.lunchE+'</p></div>'}
+    h+='</div><div class="flex justify-between"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" '+(dr.barber?'':'disabled')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h;
+}
+function selB(id){dr.barber=id;dr.time=null;renderWiz()}
+
+function rS3(){
+    var b=gB(dr.barber);
+    var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Data e Horario</h2><p style="color:var(--muted)">Barbeiro: <strong style="color:var(--accent)">'+(b?b.nm:'')+'</strong></p></div><div class="max-w-xl mx-auto"><div class="mb-6"><label class="block text-sm font-semibold mb-2" style="color:var(--muted)">Data</label><input type="date" class="fi" min="'+todayStr()+'" max="'+maxDateStr()+'" value="'+(dr.date||'')+'" onchange="selD(this.value)"></div><div><label class="block text-sm font-semibold mb-3" style="color:var(--muted)">Horarios</label>';
+    if(dr.date)h+=rTG();else h+='<p class="text-center py-8" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-2"></i>Selecione uma data</p>';
+    h+='</div></div><div class="flex justify-between mt-8"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" '+(dr.time?'':'disabled')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h;
+}
+function rTG(){
+    var h='<div class="tg grid gap-2" style="grid-template-columns:repeat(6,1fr)">',av=0;
+    for(var i=0;i<SLOTS.length;i++){var t=SLOTS[i],tk=isSlotTaken(dr.barber,dr.date,t),ps=isPastSlot(t,dr.date),lu=isLunchTime(dr.barber,t),un=tk||ps,c='';
+        if(dr.time===t)c='s';else if(lu)c='lunch';else if(un)c='u';if(!un&&!lu)av++;
+        h+='<div class="ts '+c+'" '+(un||lu?'':'onclick="selT(\''+t+'\')"')+' title="'+(lu?'Horario de almoco':'')+'">'+t+'</div>'}
+    h+='</div><p class="text-xs mt-3 text-right" style="color:var(--muted)">'+av+' disponive'+(av!==1?'s':'')+' <span class="ml-2" style="color:var(--err)"><i class="fa-solid fa-utensils mr-1"></i>Almoco</span></p>';return h;
+}
+function selD(v){dr.date=v;dr.time=null;renderWiz()}function selT(t){dr.time=t;renderWiz()}
+
+function rS4(){
+    var b=gB(dr.barber),si=getSubSvIds(),u=gUser(clientSession),so=[];for(var i=0;i<dr.sv.length;i++){var s=gS(dr.sv[i]);if(s)so.push(s)}var et=calcExtrasTotal(dr.sv);
+    var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Confirmar</h2></div><div class="max-w-lg mx-auto"><div class="cd st mb-5"><div class="flex items-center gap-3 mb-3 pb-3" style="border-bottom:1px solid var(--border)"><div class="cli-av" style="width:40px;height:40px;font-size:.9rem">'+(u?u.name.charAt(0).toUpperCase():'?')+'</div><div><h3 class="font-bold">'+esc(u?u.name:'')+'</h3><p class="text-xs" style="color:var(--muted)">@'+esc(clientSession||'')+(u&&u.cpf?' — CPF: '+esc(u.cpf):'')+'</p></div></div><div class="flex items-center gap-2 text-sm" style="color:var(--muted)"><i class="fa-solid fa-phone text-xs" style="color:var(--accent)"></i><span>'+esc(u?u.phone||'—':'—')+'</span></div></div><div class="cd st mb-5"><div class="flex items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid var(--border)">';
+    if(b)h+='<div class="av" style="background:linear-gradient(135deg,'+b.cl+','+b.cl+'88);width:48px;height:48px;font-size:1.1rem">'+b.in+'</div>';
+    h+='<div><h3 class="font-bold">'+(b?b.nm:'')+'</h3><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtD(dr.date)+'</p></div></div><div class="flex items-center gap-2 mb-4"><i class="fa-regular fa-clock" style="color:var(--accent)"></i><span class="font-bold text-lg">'+dr.time+'</span></div><div class="space-y-2 mb-4 pb-4" style="border-bottom:1px solid var(--border)">';
+    for(var i=0;i<so.length;i++){var s=so[i],inS=si.indexOf(s.id)>-1;h+='<div class="flex justify-between text-sm"><span style="color:var(--muted)">'+s.nm+'</span><span class="font-semibold">'+(inS?'<span style="color:var(--ok)">Incluido na assinatura</span>':'R$'+s.pr)+'</span></div>'}
+    h+='</div><div class="flex justify-between items-center"><span class="font-semibold" style="color:var(--muted)">Total</span><span class="font-bold text-xl" style="color:var(--accent)">R$ '+et+'</span></div></div><div class="flex justify-between"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" onclick="submitBk()"><i class="fa-solid fa-check mr-1"></i> Confirmar</button></div></div>';return h;
+}
+
+function submitBk(){
+    var u=gUser(clientSession);if(!u)return;var sp=buildSvcPrices(dr.sv),et=calcExtrasTotal(dr.sv);
+    var nb={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sv:dr.sv.slice(),barber:dr.barber,date:dr.date,time:dr.time,name:u.name,phone:u.phone||'',cpf:u.cpf||'',total:et,svcPrices:sp,planId:getActiveSub(clientSession)?getActiveSub(clientSession).planId:null,client:clientSession,status:'confirmado',at:new Date().toISOString()};
+    books.push(nb);save();var b=gB(nb.barber);
+    var mh='<div class="text-center"><div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(62,163,78,.15)"><i class="fa-solid fa-circle-check text-3xl" style="color:var(--ok)"></i></div><h2 class="fd text-2xl font-bold mb-2">Horario Marcado!</h2><div class="text-left cd st mb-5"><div class="space-y-2 text-sm"><div class="flex justify-between"><span style="color:var(--muted)">Barbeiro</span><span class="font-semibold">'+(b?b.nm:'')+'</span></div><div class="flex justify-between"><span style="color:var(--muted)">Data</span><span class="font-semibold">'+fmtDS(nb.date)+'</span></div><div class="flex justify-between"><span style="color:var(--muted)">Horario</span><span class="font-semibold">'+nb.time+'</span></div>';
+    for(var i=0;i<nb.sv.length;i++){var sv=gS(nb.sv[i]);if(!sv)continue;var pr=nb.svcPrices?nb.svcPrices[sv.id]:sv.pr;mh+='<div class="flex justify-between"><span style="color:var(--muted)">'+sv.nm+'</span><span class="font-semibold">'+(pr===0?'<span style="color:var(--ok)">Incluso</span>':'R$ '+pr)+'</span></div>'}
+    mh+='<div class="flex justify-between pt-2" style="border-top:1px solid var(--border)"><span class="font-semibold" style="color:var(--muted)">Total</span><span class="font-bold" style="color:var(--accent)">R$ '+nb.total+'</span></div></div></div><button class="bt w-full justify-center" onclick="hMod();resetDr();renderWiz()">Fechar</button></div>';
+    mod(mh);
+}
+
+/* ============ ASSINATURAS ============ */
+function renderSubs(){
+    if(bs.logged==='thalles'){renderSubAdmin();return}
+    if(!clientSession){document.getElementById('sub-c').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}
+    var as=getActiveSub(clientSession),c=document.getElementById('sub-c'),h='<div class="max-w-lg mx-auto">';
+    if(as){var pl=gP(as.planId);h+='<div class="text-center mb-6"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Sua Assinatura</h2></div><div class="cd st mb-6"><div class="flex items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid var(--border)"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-crown text-xl" style="color:var(--accent)"></i></div><div><h3 class="fd text-xl font-bold">'+esc(pl?pl.nm:'')+'</h3><p class="text-xs" style="color:var(--muted)">'+esc(pl?pl.ds:'')+'</p></div></div><div class="space-y-2 mb-4">';for(var i=0;i<(pl?pl.sv:[]).length;i++){var s=gS((pl?pl.sv:[])[i]);if(s)h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>'+s.nm+' — R$ '+s.pr+'</span></div>'}h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>Desconto em servicos avulsos</span></div><div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>Horario prioritario</span></div></div><div class="text-center mb-4"><span class="text-sm" style="color:var(--muted)">Desde </span><span class="text-sm font-semibold">'+(as.sd?fmtDS(as.sd):'—')+'</span></div><button class="bo sm w-full justify-center" onclick="showCert()"><i class="fa-solid fa-certificate mr-1"></i>Ver Certificado</button></div><p class="text-xs text-center" style="color:var(--muted)"><i class="fa-solid fa-info-circle mr-1"></i>Para alteracoes, procure o barbeiro Thalles.</p>'}
+    else{h+='<div class="text-center py-12"><div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(212,168,83,.08);border:2px solid var(--border)"><i class="fa-solid fa-crown text-3xl" style="color:var(--muted)"></i></div><h2 class="fd text-2xl font-bold mb-2">Nenhuma Assinatura</h2><p class="text-sm mb-6" style="color:var(--muted)">Assine um plano e ganhe descontos exclusivos</p><p class="text-xs" style="color:var(--muted)"><i class="fa-solid fa-info-circle mr-1"></i>Procure o barbeiro Thalles para ativar.</p></div>'}
+    h+='</div>';c.innerHTML=h;
+}
+
+/* ============ ADMIN ASSINATURAS ============ */
+function renderSubAdmin(){
+    var c=document.getElementById('sub-c'),tu=users.length,actS=0,p1=0,p2=0;
+    for(var i=0;i<subs.length;i++){if(subs[i].active){actS++;if(subs[i].planId==='cabelo_m')p1++;else p2++}}
+    var h='<div class="mb-6"><div class="flex items-center gap-3 mb-1"><div class="av" style="background:linear-gradient(135deg,#B85C5C,#B85C5C88);width:48px;height:48px;font-size:1.1rem">TH</div><div><h2 class="fd text-xl font-bold">Painel de Assinaturas</h2><p class="text-xs" style="color:var(--muted)">Gerenciamento administrativo</p></div></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 admin-stats"><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+tu+'</p><p class="text-xs" style="color:var(--muted)">Clientes</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--ok)">'+actS+'</p><p class="text-xs" style="color:var(--muted)">Assinantes</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+p1+'</p><p class="text-xs" style="color:var(--muted)">So Cabelo</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+p2+'</p><p class="text-xs" style="color:var(--muted)">Cabelo + Barba</p></div></div><div class="mb-4"><input type="text" class="fi" id="adm-srch" placeholder="Buscar por nome, usuario ou CPF..." oninput="renderAdmList()"></div><div id="adm-cl-list"></div>';
+    c.innerHTML=h;renderAdmList();
+}
+function renderAdmList(){
+    var q=document.getElementById('adm-srch'),sr=q?q.value.trim().toLowerCase():'',sorted=users.slice().sort(function(a,b){return a.name.localeCompare(b.name)}),el=document.getElementById('adm-cl-list');if(!el)return;
+    if(!sorted.length){el.innerHTML='<p class="text-center py-8 text-sm" style="color:var(--muted)">Nenhum cliente</p>';return}
+    var h='';
+    for(var i=0;i<sorted.length;i++){var u=sorted[i],as=getActiveSub(u.username);if(sr&&u.name.toLowerCase().indexOf(sr)<0&&u.username.indexOf(sr)<0&&(u.cpf||'').replace(/\D/g,'').indexOf(sr.replace(/\D/g,''))<0)continue;
+        h+='<div class="admin-cl mb-2"><div class="admin-cl-av">'+u.name.charAt(0).toUpperCase()+'</div><div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><h4 class="font-bold text-sm">'+esc(u.name)+'</h4>';if(as){var pl=gP(as.planId);h+='<span class="bgg bgn"><i class="fa-solid fa-crown" style="font-size:.5rem"></i> '+esc(pl?pl.nm:'')+'</span>'}else{h+='<span class="bgg brd"><i class="fa-solid fa-xmark" style="font-size:.5rem"></i> Sem ass.</span>'}h+='</div><p class="text-xs" style="color:var(--muted)">@'+esc(u.username)+(u.cpf?' — '+esc(u.cpf):'')+(u.phone?' — '+esc(u.phone):'')+'</p></div><div style="display:flex;gap:.25rem;flex-shrink:0"><button class="bo sm" onclick="admViewCl(\''+u.username+'\')" title="Detalhes"><i class="fa-solid fa-eye"></i></button>';if(as)h+='<button class="bo sm bd" onclick="admCancelSub(\''+as.id+'\')" title="Cancelar"><i class="fa-solid fa-xmark"></i></button>';else h+='<button class="bo sm" onclick="admAddSub(\''+u.username+'\')" title="Ativar"><i class="fa-solid fa-plus"></i></button>';h+='<button class="bo sm" onclick="admAddCred(\''+u.username+'\')" title="Creditos"><i class="fa-solid fa-coins"></i></button></div></div>'}
+    el.innerHTML=h;
+}
+function admViewCl(un){
+    var u=gUser(un);if(!u)return;var as=getActiveSub(un),uB=books.filter(function(b){return b.client===un&&b.status==='confirmado'});
+    var h='<div class="text-center mb-4"><div class="admin-cl-av mx-auto mb-2" style="width:56px;height:56px;font-size:1.4rem">'+u.name.charAt(0).toUpperCase()+'</div><h3 class="fd text-lg font-bold">'+esc(u.name)+'</h3><p class="text-xs" style="color:var(--muted)">@'+esc(u.username)+'</p></div><div class="cd st mb-4"><div class="space-y-0"><div class="info-row"><span class="text-sm" style="color:var(--muted)">CPF</span><span class="text-sm font-semibold">'+esc(u.cpf||'—')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)">Telefone</span><span class="text-sm font-semibold">'+esc(u.phone||'—')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)">Cadastro</span><span class="text-sm font-semibold">'+fmtISO(u.registeredAt)+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)">Creditos</span><span class="text-sm font-bold" style="color:var(--accent)">R$ '+Number(u.credits||0).toFixed(2)+'</span></div>';
+    if(as){var pl=gP(as.planId);h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Assinatura</span><span class="bgg bgn"><i class="fa-solid fa-circle-check" style="font-size:.5rem"></i> '+esc(pl?pl.nm:'')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)">Desde</span><span class="text-sm font-semibold">'+(as.sd?fmtDS(as.sd):'—')+'</span></div>'}else{h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Assinatura</span><span class="text-sm" style="color:var(--muted)">Nenhuma</span></div>'}
+    h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Agendamentos</span><span class="text-sm font-semibold">'+uB.length+'</span></div>';
+    if(u.discounts&&u.discounts.length>0){for(var d=0;d<u.discounts.length;d++){var dc=u.discounts[d];h+='<div class="info-row"><span class="text-xs" style="color:var(--muted)">'+esc(dc.desc||'')+'</span><span class="text-xs font-semibold" style="color:'+(dc.value>=0?'var(--ok)':'var(--err)')+'">'+(dc.value>=0?'+':'')+'R$ '+Number(dc.value||0).toFixed(2)+'</span></div>'}}
+    h+='</div></div>';
+    if(uB.length>0){var srt=uB.sort(function(a,b){return(b.date+b.time).localeCompare(a.date+a.time)}).slice(0,8);h+='<h4 class="font-bold text-sm mb-2">Ultimos agendamentos</h4><div style="display:flex;flex-direction:column;gap:.5rem;max-height:180px;overflow-y:auto">';for(var i=0;i<srt.length;i++){var bk=srt[i],br=gB(bk.barber);h+='<div class="text-xs cd st" style="padding:.5rem"><div style="display:flex;justify-content:space-between"><span>'+fmtDS(bk.date)+' '+bk.time+'</span><span style="color:var(--accent)">'+(br?br.nm:'')+'</span></div><div style="color:var(--muted)">'+bk.sv.map(function(sid){var s=gS(sid);return s?s.nm:''}).filter(Boolean).join(', ')+'</div><div>R$ '+bk.total+(bk.planId?' <span style="color:var(--ok)">(Ass.)</span>':'')+'</div></div>'}h+='</div>'}
+    h+='<div style="display:flex;gap:.5rem;margin-top:1rem"><button class="bo" style="flex:1;justify-content:center" onclick="hMod();renderSubAdmin()">Voltar</button>';if(as)h+='<button class="bo bd" style="flex:1;justify-content:center" onclick="admCancelSub(\''+as.id+'\');hMod();renderSubAdmin()">Cancelar Ass.</button>';else h+='<button class="bt" style="flex:1;justify-content:center" onclick="admAddSub(\''+un+'\');hMod();renderSubAdmin()">Ativar Ass.</button>';h+='</div>';mod(h);
+}
+function admAddCred(un){
+    var u=gUser(un);if(!u)return;
+    mod('<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-coins text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Creditos / Descontos</h2><p class="text-sm" style="color:var(--muted)">Cliente: <strong style="color:var(--fg)">'+esc(u.name)+'</strong></p><p class="text-xs mt-1" style="color:var(--muted)">Saldo: <strong style="color:var(--accent)">R$ '+Number(u.credits||0).toFixed(2)+'</strong></p></div><div style="display:flex;flex-direction:column;gap:.75rem"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Tipo</label><select class="fi" id="cr-type"><option value="credit">Adicionar Credito</option><option value="discount">Aplicar Desconto</option><option value="debit">Debitar Credito</option></select></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Valor (R$)</label><input type="number" class="fi" id="cr-val" placeholder="0.00" step="0.01" min="0"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Descricao</label><input type="text" class="fi" id="cr-desc" placeholder="Ex: Bonificacao, Desconto natalino..."></div></div><div style="display:flex;gap:.75rem;margin-top:1rem"><button class="bo" style="flex:1;justify-content:center" onclick="hMod();renderSubAdmin()">Cancelar</button><button class="bt" style="flex:1;justify-content:center" onclick="doAdmCred(\''+un+'\')"><i class="fa-solid fa-check"></i> Aplicar</button></div>');
+}
+function doAdmCred(un){
+    var u=gUser(un);if(!u)return;var type=document.getElementById('cr-type').value,val=parseFloat(document.getElementById('cr-val').value),desc=document.getElementById('cr-desc').value.trim();
+    if(isNaN(val)||val<=0){toast('Informe um valor valido','error');return}if(!desc){toast('Informe a descricao','error');return}
+    if(!u.discounts)u.discounts=[];
+    if(type==='credit'||type==='discount'){u.credits=(u.credits||0)+val;u.discounts.push({desc:(type==='credit'?'Credito: ':'Desconto: ')+desc,value:val,date:new Date().toISOString()})}
+    else{if(val>(u.credits||0)){toast('Saldo insuficiente','error');return}u.credits=(u.credits||0)-val;u.discounts.push({desc:'Debito: '+desc,value:-val,date:new Date().toISOString()})}
+    save();hMod();toast('Aplicado: R$ '+val.toFixed(2),'success');renderSubAdmin();
+}
+function admAddSub(un){
+    var u=gUser(un);if(!u){toast('Cliente nao encontrado','error');return}if(getActiveSub(un)){toast('Ja possui assinatura','error');return}
+    var h='<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-crown text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Ativar Assinatura</h2><p class="text-sm" style="color:var(--muted)">Cliente: <strong style="color:var(--fg)">'+esc(u.name)+'</strong> (CPF: '+esc(u.cpf||'—')+')</p></div><div style="display:flex;flex-direction:column;gap:.75rem">';
+    for(var i=0;i<PLANS.length;i++){var p=PLANS[i];h+='<div class="cd st '+(p.ft?'feat':'')+'" onclick="doAdmAddSub(\''+un+'\',\''+p.id+'\')"><div class="mb-2"><h3 class="fd text-lg font-bold mb-1">'+p.nm+'</h3><p class="text-xs" style="color:var(--muted)">'+p.ds+'</p></div><div class="mb-3"><span class="text-sm align-top" style="color:var(--muted)">R$</span><span class="fd text-3xl font-black" style="color:var(--accent)">'+p.pr+'</span><span class="text-sm" style="color:var(--muted)">/mes</span></div><div class="space-y-1 text-sm">';for(var j=0;j<p.sv.length;j++){var s=gS(p.sv[j]);if(s)h+='<div><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i> '+s.nm+'</div>'}h+='</div></div>'}
+    h+='</div><button class="bo w-full justify-center" onclick="hMod();renderSubAdmin()">Cancelar</button>';mod(h);
+}
+function doAdmAddSub(un,pid){var p=gP(pid);if(!p)return;subs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),client:un,planId:pid,sv:p.sv.slice(),active:true,sd:todayStr()});save();hMod();toast('Assinatura "'+p.nm+'" ativada!','success');renderSubAdmin()}
+function admCancelSub(sid){for(var i=0;i<subs.length;i++)if(subs[i].id===sid){subs[i].active=false;break}save();toast('Assinatura cancelada','error');renderSubAdmin()}
+
+/* ============ MEUS HORARIOS ============ */
+function renderMH(){
+    if(!clientSession){document.getElementById('bk-c').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}
+    var sorted=books.slice().reverse().filter(function(b){return b.client===clientSession}),c=document.getElementById('bk-c'),h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Meus Horarios</h2><p style="color:var(--muted)">'+sorted.length+' agendamento'+(sorted.length!==1?'s':'')+'</p></div>';
+    if(!sorted.length)h+='<div class="text-center py-16"><i class="fa-regular fa-calendar-xmark text-4xl mb-4" style="color:var(--muted)"></i><p style="color:var(--muted)">Nenhum agendamento</p><button class="bt mt-4" onclick="go(\'agendar\')">Agendar</button></div>';
+    else{h+='<div class="max-w-2xl mx-auto" style="display:flex;flex-direction:column;gap:.75rem">';for(var i=0;i<sorted.length;i++){var b=sorted[i],br=gB(b.barber),ic=b.status==='cancelado',isS=b.planId&&gP(b.planId),ps=b.svcPrices||{},psIds=isS?isS.sv:[];
+        h+='<div class="bc'+(ic?' cn':'')+'"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem"><div style="display:flex;align-items:flex-start;gap:.75rem"><div class="av" style="background:linear-gradient(135deg,'+(br?br.cl:'#666')+','+(br?br.cl:'#666')+'88);width:44px;height:44px;font-size:.95rem;margin-top:2px">'+(br?br.in:'?')+'</div><div><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.25rem"><h3 class="font-bold">'+(br?br.nm:'')+'</h3>';if(isS)h+='<span class="bgg bgd"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Ass.</span>';if(ic)h+='<span class="bgg brd">Cancelado</span>';else h+='<span class="bgg bgn">Confirmado</span>';h+='</div><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtDS(b.date)+' <i class="fa-regular fa-clock ml-2 mr-1"></i>'+b.time+'</p><div style="margin-top:.25rem">';for(var j=0;j<b.sv.length;j++){var sv=gS(b.sv[j]);if(!sv)continue;var pr=ps[sv.id]!==undefined?ps[sv.id]:sv.pr;if(j>0)h+='<span style="margin:0 .25rem;color:var(--border)">|</span>';if(pr===0||psIds.indexOf(sv.id)>-1)h+='<span class="text-sm" style="color:var(--ok)">'+sv.nm+' — Incluido</span>';else h+='<span class="text-sm" style="color:var(--muted)">'+sv.nm+'</span><span class="text-sm font-semibold" style="margin-left:.25rem;color:var(--accent)">R$ '+pr+'</span>'}h+='</div><p class="text-sm" style="margin-top:.25rem"><span style="color:var(--muted)">Valor: </span>'+(b.total>0?'<strong style="color:var(--accent)">R$ '+b.total+'</strong>':'<strong style="color:var(--ok)">Incluso</strong>')+'</p></div></div>';if(!ic)h+='<button class="bo sm bd" style="flex-shrink:0" onclick="cancelBkP(\''+b.id+'\')"><i class="fa-solid fa-xmark"></i></button>';h+='</div></div>'}h+='</div>'}c.innerHTML=h;
+}
+function cancelBkP(id){var b=books.find(function(x){return x.id===id});if(!b)return;mod('<div class="text-center"><div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(201,68,68,.12)"><i class="fa-solid fa-triangle-exclamation text-2xl" style="color:var(--err)"></i></div><h2 class="fd text-xl font-bold mb-2">Cancelar?</h2><p class="text-sm mb-5" style="color:var(--muted)">'+(gB(b.barber)?gB(b.barber).nm:'')+' — '+fmtDS(b.date)+' as '+b.time+'</p><div style="display:flex;gap:.75rem"><button class="bo" style="flex:1;justify-content:center" onclick="hMod()">Manter</button><button class="bt" style="flex:1;justify-content:center;background:var(--err)" onclick="doCancelBk(\''+id+'\')">Cancelar</button></div></div>')}
+function doCancelBk(id){var b=books.find(function(x){return x.id===id});if(b)b.status='cancelado';save();hMod();toast('Cancelado','error');renderMH()}
+
+/* ============ AREA BARBEIRO ============ */
+function renderBarb(){
+    var c=document.getElementById('bar-c');
+    if(!bs.logged){c.innerHTML=barbGateHTML();setTimeout(function(){var el=document.getElementById('barb-gate-user');if(el)el.focus()},50);return}
+    var barber=gB(bs.logged);if(!barber){bs.logged=null;updateNav();renderBarb();return}
+    var myB=books.filter(function(x){return x.barber===bs.logged}),tdy=todayStr();
+    var tB=myB.filter(function(x){return x.date===tdy&&x.status==='confirmado'}).sort(function(a,c){return a.time.localeCompare(c.time)});
+    var fB=myB.filter(function(x){return x.date>tdy&&x.status==='confirmado'}).sort(function(a,c){return a.date.localeCompare(c.date)||a.time.localeCompare(c.time)});
+    var aB=myB.filter(function(x){return x.status==='confirmado'}).sort(function(a,c){return a.date.localeCompare(c.date)||a.time.localeCompare(c.time)});
+    var fl=bs.date?aB.filter(function(x){return x.date===bs.date}):aB;
+    var h='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem"><div style="display:flex;align-items:center;gap:.75rem"><div class="av" style="background:linear-gradient(135deg,'+barber.cl+','+barber.cl+'88);width:48px;height:48px;font-size:1.1rem">'+barber.in+'</div><div><h2 class="fd text-xl font-bold">'+barber.nm+'</h2><p class="text-xs" style="color:var(--muted)">Painel <span style="color:var(--err)"><i class="fa-solid fa-utensils mr-1"></i>Almoco: '+barber.lunchS+' - '+barber.lunchE+'</span></p></div></div><button class="bo sm" onclick="barbLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sair</button></div>';
+    h+='<div class="grid grid-cols-3 gap-3 mb-8 stats-grid"><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+tB.length+'</p><p class="text-xs" style="color:var(--muted)">Hoje</p></div><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+fB.length+'</p><p class="text-xs" style="color:var(--muted)">Futuros</p></div><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+aB.length+'</p><p class="text-xs" style="color:var(--muted)">Total</p></div></div>';
+    h+='<div class="mb-6"><label class="block text-sm font-semibold mb-2" style="color:var(--muted)">Filtrar</label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="tbn '+(bs.date===null?'on':'')+'" onclick="barbSF(null)">Todos</button><button class="tbn '+(bs.date===tdy?'on':'')+'" onclick="barbSF(\''+tdy+'\')">Hoje</button><input type="date" class="fi" style="width:auto;max-width:180px;padding:.5rem .8rem;font-size:.82rem" value="'+(bs.date||'')+'" min="'+tdy+'" max="'+maxDateStr()+'" onchange="barbSF(this.value)"><button class="tbn" onclick="barbSF(null)"><i class="fa-solid fa-xmark"></i></button></div></div>';
+    var lb='Horarios';if(bs.date)lb+=' de '+fmtDS(bs.date);h+='<div><h3 class="font-bold mb-3">'+lb+'</h3>';
+    if(!fl.length)h+='<div class="text-center py-12 cd st"><p style="color:var(--muted)">Nenhum agendamento</p></div>';
+    else{h+='<div style="display:flex;flex-direction:column;gap:.75rem">';for(var i=0;i<fl.length;i++){var x=fl[i],sp=x.svcPrices||{},psI=(x.planId&&gP(x.planId))?gP(x.planId).sv:[],iS=x.planId&&x.planId!==null&&x.planId!==undefined,iT=x.date===tdy;
+        h+='<div class="bc"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem"><div><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.25rem"><span class="font-bold">'+x.time+'</span>';if(iT)h+='<span class="bgg bgd">Hoje</span>';if(iS)h+='<span class="bgg bgd"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Ass.</span>';h+='</div><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtDS(x.date)+'</p><p class="text-sm" style="margin-top:.25rem"><i class="fa-solid fa-user mr-1 text-xs" style="color:var(--accent)"></i><strong>'+esc(x.name)+'</strong>';if(x.phone)h+=' <span style="color:var(--muted)">— '+esc(x.phone)+'</span>';if(x.cpf)h+=' <span class="text-xs" style="color:var(--muted)">('+esc(x.cpf)+')</span>';if(x.client)h+=' <span class="bgg bgd" style="font-size:.6rem">@'+esc(x.client)+'</span>';h+='</p><div style="margin-top:.25rem">';for(var j=0;j<x.sv.length;j++){var sv=gS(x.sv[j]);if(!sv)continue;var pr=sp[sv.id]!==undefined?sp[sv.id]:sv.pr;if(j>0)h+='<span style="margin:0 .25rem;color:var(--border)">|</span>';if(pr===0||psI.indexOf(sv.id)>-1)h+='<span class="text-sm" style="color:var(--ok)">'+sv.nm+' — Incluido</span>';else h+='<span class="text-sm" style="color:var(--muted)">'+sv.nm+'</span><span class="text-sm font-semibold" style="margin-left:.25rem;color:var(--accent)">R$'+pr+'</span>'}h+='</div><p class="text-sm" style="margin-top:.25rem"><span style="color:var(--muted)">Valor: </span>'+(x.total>0?'<strong style="color:var(--accent)">R$'+x.total+'</strong>':'<strong style="color:var(--ok)">Incluso</strong>')+'</p></div><button class="bo sm bd" style="flex-shrink:0" onclick="barbCP(\''+x.id+'\')"><i class="fa-solid fa-xmark"></i></button></div></div>'}h+='</div>'}h+='</div>';c.innerHTML=h;
+}
+function barbLogout(){bs.logged=null;bs.date=null;updateNav();toast('Saiu do painel','info');renderBarb()}
+function barbSF(val){bs.date=(val==='')?null:val;renderBarb()}
+function barbCP(id){var b=books.find(function(x){return x.id===id});if(!b)return;mod('<div class="text-center"><div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(201,68,68,.12)"><i class="fa-solid fa-triangle-exclamation text-2xl" style="color:var(--err)"></i></div><h2 class="fd text-xl font-bold mb-2">Cancelar?</h2><p class="text-sm mb-5" style="color:var(--muted)">'+esc(b.name)+' — '+fmtDS(b.date)+' as '+b.time+'</p><div style="display:flex;gap:.75rem"><button class="bo" style="flex:1;justify-content:center" onclick="hMod()">Manter</button><button class="bt" style="flex:1;justify-content:center;background:var(--err)" onclick="barbDC(\''+id+'\')">Cancelar</button></div></div>')}
+function barbDC(id){var b=books.find(function(x){return x.id===id});if(b)b.status='cancelado';save();hMod();toast('Cancelado','error');renderBarb()}
+
+/* ============ FINANCEIRO ============ */
+function calcFin(){
+    var r={aS:0,tA:0,div:{joao:0,thalles:0,thiago:0},cSA:{joao:0,thalles:0,thiago:0},cSAC:{joao:0,thalles:0,thiago:0},sAv:{joao:0,thalles:0,thiago:0},sAvC:{joao:0,thalles:0,thiago:0},saldo:{joao:0,thalles:0,thiago:0},total:0,plC:{cabelo_m:0,cabelo_barba_m:0}};
+    var ac=subs.filter(function(s){return s.active});r.aS=ac.length;
+    for(var i=0;i<ac.length;i++){var pl=gP(ac[i].planId);if(pl){r.tA+=pl.pr;r.plC[pl.id]=(r.plC[pl.id]||0)+1;var d=pl.pr/3;r.div.joao+=d;r.div.thalles+=d;r.div.thiago+=d}}
+    var cf=books.filter(function(b){return b.status==='confirmado'});
+    for(var i=0;i<cf.length;i++){var b=cf[i],bid=b.barber;if(!bid)continue;if(!r.cSA[bid])r.cSA[bid]=0;if(!r.cSAC[bid])r.cSAC[bid]=0;if(!r.sAv[bid])r.sAv[bid]=0;if(!r.sAvC[bid])r.sAvC[bid]=0;
+        if(!b.planId){r.cSA[bid]+=b.total;r.cSAC[bid]++}else if(b.total>0){r.sAv[bid]+=b.total;r.sAvC[bid]++}}
+    var bids=['joao','thalles','thiago'];
+    for(var i=0;i<bids.length;i++){var bid=bids[i];r.saldo[bid]=(r.div[bid]||0)+(r.cSA[bid]||0)+(r.sAv[bid]||0)}
+    r.total=r.tA;for(var i=0;i<bids.length;i++)r.total+=(r.cSA[bids[i]]||0)+(r.sAv[bids[i]]||0);
+    return r;
+}
+function renderFin(){
+    var c=document.getElementById('fin-c');
+    if(bs.logged!=='thalles'){c.innerHTML='<div class="login-gate"><div class="login-gate-icon"><i class="fa-solid fa-lock text-3xl" style="color:var(--accent)"></i></div><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Acesso Restrito</h2><p style="color:var(--muted)">Apenas Thalles tem acesso</p><p class="text-sm mt-4"><button class="tab-link" onclick="go(\'barbeiro\')">Ir para Area do Barbeiro</button></p></div>';return}
+    var f=calcFin(),maxS=Math.max(f.saldo.joao,f.saldo.thalles,f.saldo.thiago,1);
+    var tSA=0,tAv=0;for(var i=0;i<BARBS.length;i++){tSA+=(f.cSA[BARBS[i].id]||0);tAv+=(f.sAv[BARBS[i].id]||0)}
+    var h='<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem"><div class="av" style="background:linear-gradient(135deg,#B85C5C,#B85C5C88);width:48px;height:48px;font-size:1.1rem">TH</div><div><h2 class="fd text-xl font-bold">Controle Financeiro</h2><p class="text-xs" style="color:var(--muted)">Painel administrativo</p></div></div>';
+    h+='<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem"><button class="tbn '+(bs.finTab==='geral'?'on':'')+'" onclick="bs.finTab=\'geral\';renderFin()"><i class="fa-solid fa-chart-pie mr-1"></i>Geral</button><button class="tbn '+(bs.finTab==='barbeiros'?'on':'')+'" onclick="bs.finTab=\'barbeiros\';renderFin()"><i class="fa-solid fa-users mr-1"></i>Por Barbeiro</button><button class="tbn '+(bs.finTab==='assinaturas'?'on':'')+'" onclick="bs.finTab=\'assinaturas\';renderFin()"><i class="fa-solid fa-crown mr-1"></i>Assinaturas</button></div>';
+
+    if(bs.finTab==='geral'){
+        h+='<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 admin-stats"><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">R$ '+f.total.toFixed(2)+'</p><p class="text-xs" style="color:var(--muted)">Receita Total</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--ok)">R$ '+f.tA.toFixed(2)+'</p><p class="text-xs" style="color:var(--muted)">Assinaturas ('+f.aS+')</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--fg)">R$ '+tSA.toFixed(2)+'</p><p class="text-xs" style="color:var(--muted)">Cortes s/ Ass.</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--fg)">R$ '+tAv.toFixed(2)+'</p><p class="text-xs" style="color:var(--muted)">Servicos Avulsos</p></div></div>';
+        var pA=f.total>0?((f.tA/f.total)*100).toFixed(1):0,pS=f.total>0?((tSA/f.total)*100).toFixed(1):0,pV=f.total>0?((tAv/f.total)*100).toFixed(1):0;
+        h+='<div class="fin-card mb-6"><h3 class="font-bold mb-4"><i class="fa-solid fa-scale-balanced mr-2" style="color:var(--accent)"></i>Distribuicao da Receita</h3><div style="display:flex;flex-direction:column;gap:.75rem"><div><div style="display:flex;justify-content:space-between" class="text-sm mb-1"><span style="color:var(--ok)"><i class="fa-solid fa-crown mr-1"></i>Assinaturas</span><span class="font-bold">R$ '+f.tA.toFixed(2)+' ('+pA+'%)</span></div><div class="fin-bar"><div class="fin-bar-fill" style="width:'+pA+'%;background:var(--ok)"></div></div></div><div><div style="display:flex;justify-content:space-between" class="text-sm mb-1"><span><i class="fa-solid fa-scissors mr-1"></i>Cortes s/ Ass.</span><span class="font-bold">R$ '+tSA.toFixed(2)+' ('+pS+'%)</span></div><div class="fin-bar"><div class="fin-bar-fill" style="width:'+pS+'%;background:var(--accent)"></div></div></div><div><div style="display:flex;justify-content:space-between" class="text-sm mb-1"><span><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Servicos Avulsos</span><span class="font-bold">R$ '+tAv.toFixed(2)+' ('+pV+'%)</span></div><div class="fin-bar"><div class="fin-bar-fill" style="width:'+pV+'%;background:#4A7AD9"></div></div></div></div></div>';
+        h+='<div class="fin-card"><h3 class="font-bold mb-4"><i class="fa-solid fa-arrow-right-arrow-left mr-2" style="color:var(--accent)"></i>Divisao das Assinaturas (1/3 cada)</h3><div class="grid grid-cols-3 gap-3">';
+        for(var i=0;i<BARBS.length;i++){var b=BARBS[i],dv=f.div[b.id]||0;h+='<div class="text-center p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><div class="av mx-auto mb-2" style="width:40px;height:40px;font-size:.9rem;background:linear-gradient(135deg,'+b.cl+','+b.cl+'88)">'+b.in+'</div><p class="text-sm font-bold mb-1">'+b.nm+'</p><p class="text-lg font-bold" style="color:var(--ok)">R$ '+dv.toFixed(2)+'</p></div>'}
         h+='</div></div>';
-        if(as)h+='<button class="bo sm w-full justify-center mb-2" onclick="hMod();showCertModal()"><i class="fa-solid fa-certificate mr-1"></i>Ver Certificado</button>';
-        h+='<div class="space-y-2"><button class="bo sm w-full justify-center" onclick="hMod();showEditProfile()"><i class="fa-solid fa-pen mr-1"></i>Editar Perfil</button><button class="bo sm w-full justify-center bd" onclick="clientLogout()"><i class="fa-solid fa-right-from-bracket mr-1"></i>Sair</button></div></div>';
-        mod(h);
     }
-
-    function showLoginModal(){var h='<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-user text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Entrar</h2></div><div class="space-y-3 mb-5"><div><input type="text" class="fi" id="cl-user" placeholder="Usuario" autocomplete="username"></div><div><input type="password" class="fi" id="cl-pass" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doClientLogin()"></div></div><button class="bt w-full justify-center mb-4" onclick="doClientLogin()"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button><p class="text-center text-sm" style="color:var(--muted)">Nao tem conta? <button class="tab-link" onclick="gateRegister()">Criar agora</button></p>';mod(h);setTimeout(function(){var el=document.getElementById('cl-user');if(el)el.focus()},100)}
-    function doClientLogin(){var user=document.getElementById('cl-user').value.trim().toLowerCase(),pass=document.getElementById('cl-pass').value;if(!user||!pass){toast('Preencha todos os campos','error');return}var u=gUser(user);if(!u){toast('Usuario nao encontrado','error');return}if(u.password!==pass){toast('Senha incorreta','error');var el=document.getElementById('cl-pass');if(el){el.value='';el.focus()}return}clientSession=user;save();hMod();renderClientArea();toast('Bem-vindo, '+u.name+'!','success');go(cur)}
-    function showEditProfile(){var u=gUser(clientSession);if(!u)return;var h='<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-pen text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Editar Perfil</h2></div><div class="space-y-3 mb-5"><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nome completo</label><input type="text" class="fi" id="ed-name" value="'+escHtml(u.name)+'"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Telefone</label><input type="tel" class="fi" id="ed-phone" value="'+escHtml(u.phone||'')+'" oninput="maskPhone(this)"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Nova senha (vazio = manter)</label><input type="password" class="fi" id="ed-pass" placeholder="Nova senha"></div><div><label class="block text-xs font-semibold mb-1" style="color:var(--muted)">Confirmar</label><input type="password" class="fi" id="ed-pass2" placeholder="Confirmar" onkeydown="if(event.key===\'Enter\')doEditProfile()"></div></div><div class="flex gap-3"><button class="bo flex-1 justify-center" onclick="showClientMenu()">Cancelar</button><button class="bt flex-1 justify-center" onclick="doEditProfile()"><i class="fa-solid fa-check"></i> Salvar</button></div>';mod(h)}
-    function doEditProfile(){var u=gUser(clientSession);if(!u)return;var name=document.getElementById('ed-name').value.trim(),phone=document.getElementById('ed-phone').value.trim(),pass=document.getElementById('ed-pass').value,pass2=document.getElementById('ed-pass2').value;if(!name){toast('Preencha o nome','error');return}if(!phone||phone.replace(/\D/g,'').length<10){toast('Telefone invalido','error');return}if(pass&&pass.length<4){toast('Senha: minimo 4 caracteres','error');return}if(pass&&pass!==pass2){toast('Senhas nao conferem','error');return}u.name=name;u.phone=phone;if(pass)u.password=pass;save();hMod();renderClientArea();toast('Perfil atualizado!','success')}
-    function clientLogout(){clientSession=null;hMod();renderClientArea();toast('Voce saiu','info');go(cur)}
-
-    /* ===== CERTIFICADO ===== */
-    function showCertModal(){
-        var u=gUser(clientSession);if(!u)return;var as=getActiveSub(clientSession);if(!as){toast('Nenhuma assinatura ativa','error');return}
-        var pl=gP(as.planId);if(!pl)return;
-        var dt=as.sd?fmtD(as.sd):'';
-        var h='<div class="cert"><div class="cert-cr tl"></div><div class="cert-cr tr"></div><div class="cert-cr bl"></div><div class="cert-cr br"></div>';
-        h+='<p class="text-xs tracking-[.3em] mb-3" style="color:var(--accent)">THALLES BARBEARIA</p>';
-        h+='<h2 class="fd text-xl font-bold mb-4" style="color:var(--accent)">CERTIFICADO DE ASSINANTE</h2>';
-        h+='<div class="flex justify-center mb-4"><div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)"></div></div>';
-        h+='<p class="text-xs mb-1" style="color:var(--muted)">Certificamos que</p>';
-        h+='<h3 class="fd text-2xl font-bold my-2">'+escHtml(u.name)+'</h3>';
-        h+='<p class="text-xs mb-4" style="color:var(--muted)">e assinante do plano <strong style="color:var(--fg)">'+escHtml(pl.nm)+'</strong></p>';
-        h+='<div class="cd st mb-4" style="padding:.8rem;display:inline-block"><div class="space-y-1 text-left">';for(var i=0;i<pl.sv.length;i++){var s=gS(pl.sv[i]);if(s)h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>'+s.nm+'</span></div>'}h+='</div></div>';
-        h+='<p class="text-xs mb-1" style="color:var(--muted)">Desde '+dt+'</p>';
-        h+='<div class="cert-seal"><i class="fa-solid fa-crown" style="color:var(--accent);font-size:1.2rem"></i></div>';
+    else if(bs.finTab==='barbeiros'){
+        h+='<div style="display:flex;flex-direction:column;gap:1rem">';
+        for(var i=0;i<BARBS.length;i++){var b=BARBS[i],bid=b.id,dv=f.div[bid]||0,sa=f.cSA[bid]||0,sac=f.cSAC[bid]||0,av=f.sAv[bid]||0,avc=f.sAvC[bid]||0,sd=f.saldo[bid]||0,pct=maxS>0?((sd/maxS)*100).toFixed(1):0;
+            h+='<div class="fin-card"><div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><div class="av" style="width:48px;height:48px;font-size:1.1rem;background:linear-gradient(135deg,'+b.cl+','+b.cl+'88)">'+b.in+'</div><div style="flex:1"><div style="display:flex;align-items:center;justify-content:space-between"><h3 class="font-bold text-lg">'+b.nm+'</h3><p class="text-xl font-bold" style="color:var(--accent)">R$ '+sd.toFixed(2)+'</p></div><div class="fin-bar"><div class="fin-bar-fill" style="width:'+pct+'%;background:'+b.cl+'"></div></div></div></div>';
+            h+='<div class="grid grid-cols-3 gap-3"><div class="text-center p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><p class="text-xs mb-1" style="color:var(--muted)">Parte Assinaturas</p><p class="font-bold" style="color:var(--ok)">R$ '+dv.toFixed(2)+'</p></div><div class="text-center p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><p class="text-xs mb-1" style="color:var(--muted)">Cortes s/ Ass. ('+sac+')</p><p class="font-bold">R$ '+sa.toFixed(2)+'</p></div><div class="text-center p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><p class="text-xs mb-1" style="color:var(--muted)">Avulsos ('+avc+')</p><p class="font-bold">R$ '+av.toFixed(2)+'</p></div></div></div>'}
         h+='</div>';
-        mod(h);document.getElementById('mc').classList.add('mc-lg');
     }
-
-    /* ===== NAVEGACAO ===== */
-    function go(s){cur=s;document.querySelectorAll('.ps').forEach(function(e){e.classList.remove('on')});var sec=document.getElementById('s-'+s);if(sec)sec.classList.add('on');document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});switch(s){case'agendar':renderWiz();break;case'assinaturas':renderSubs();break;case'meushorarios':renderMeusHorarios();break;case'barbeiro':renderBarbeiro();break}}
-    function hMod(){document.getElementById('mc').classList.remove('mc-lg');document.getElementById('modal').classList.remove('o')}
-
-    /* ===== WIZARD ===== */
-    function resetDr(){step=1;dr={sv:[],barber:null,date:null,time:null};var si=getSubSvIds();for(var i=0;i<si.length;i++){if(dr.sv.indexOf(si[i])===-1)dr.sv.push(si[i])}}
-    function renderWiz(){if(!clientSession){document.getElementById('wiz').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}document.getElementById('wiz').innerHTML=rSI()+'<div id="sc">'+rSC()+'</div>'}
-    function rSI(){var lb=['Servicos','Barbeiro','Data/Hora','Confirmar'],h='<div class="flex items-center justify-center mb-2">';for(var i=1;i<=TOTAL_STEPS;i++){var c=i<step?'d':i===step?'a':'';h+='<div class="sdot '+c+'">'+(i<step?'<i class="fa-solid fa-check text-xs"></i>':i)+'</div>';if(i<TOTAL_STEPS)h+='<div class="sln '+(i<step?'d':'')+'"></div>'}h+='</div><div class="flex justify-center">';for(var j=0;j<lb.length;j++){h+='<div class="text-center" style="width:80px"><span class="text-xs" style="color:'+(j+1===step?'var(--accent)':'var(--muted)')+'">'+lb[j]+'</span></div>';if(j<lb.length-1)h+='<div class="sln" style="visibility:hidden;margin-bottom:11px"></div>'}return h+'</div>'}
-    function rSC(){switch(step){case 1:return rS1();case 2:return rS2();case 3:return rS3();case 4:return rS4();default:return rS1()}}
-    function nS(){if(step<TOTAL_STEPS){step++;renderWiz()}}function pS(){if(step>1){step--;renderWiz()}}
-
-    function rS1(){var si=getSubSvIds();var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Nossos Servicos</h2><p style="color:var(--muted)">'+(si.length?'Servicos da assinatura ja inclusos':'Escolha servicos para agendar')+'</p></div><div class="max-w-2xl mx-auto grid sg gap-3 mb-6" style="grid-template-columns:1fr 1fr">';for(var i=0;i<SVCS.length;i++){var sv=SVCS[i],inS=si.indexOf(sv.id)>-1,sel=dr.sv.indexOf(sv.id)>-1;if(inS){h+='<div class="cd sl st"><div class="flex items-center justify-between mb-2"><i class="fa-solid '+sv.ic+'" style="color:var(--accent);font-size:1rem"></i><span class="bgg bgn"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Incluido na assinatura</span></div><h3 class="font-bold text-sm mb-1">'+sv.nm+'</h3><p class="text-xs mb-3" style="color:var(--muted)">'+sv.ds+'</p><div class="flex items-center justify-between"><span class="font-bold text-sm" style="color:var(--ok)">Incluso</span><span class="text-xs" style="color:var(--muted)"><i class="fa-regular fa-clock mr-1"></i>'+sv.du+'</span></div><div class="flex justify-end mt-3"><button class="bo sm" onclick="event.stopPropagation();qB(\''+sv.id+'\')">Agendar</button></div></div>'}else{var cc='cd';if(sel)cc+=' sl';h+='<div class="'+cc+'" onclick="tSv(\''+sv.id+'\')"><div class="flex items-center justify-between mb-2"><i class="fa-solid '+sv.ic+'" style="color:var(--accent);font-size:1rem"></i>';if(sel)h+='<i class="fa-solid fa-circle-check" style="color:var(--accent)"></i>';else h+='<i class="fa-regular fa-circle" style="color:var(--muted)"></i>';h+='</div><h3 class="font-bold text-sm mb-1">'+sv.nm+'</h3><p class="text-xs mb-2" style="color:var(--muted)">'+sv.ds+'</p><div class="flex items-center justify-between"><span class="font-bold text-sm" style="color:var(--accent)">R$'+sv.pr+'</span><span class="text-xs" style="color:var(--muted)"><i class="fa-regular fa-clock mr-1"></i>'+sv.du+'</span></div><div class="flex justify-end mt-2"><button class="bo sm ml-2" onclick="event.stopPropagation();qB(\''+sv.id+'\')">Agendar</button></div></div>'}}h+='</div>';var et=calcExtrasTotal(dr.sv);if(et>0)h+='<div class="text-center mb-6"><span class="text-sm" style="color:var(--muted)">Total: </span><span class="font-bold text-lg" style="color:var(--accent)">R$ '+et+'</span></div>';else if(dr.sv.length>0)h+='<div class="text-center mb-6"><span class="bgg bgn"><i class="fa-solid fa-crown"></i> Incluso na assinatura</span></div>';h+='<div class="flex justify-end"><button class="bt" '+(dr.sv.length===0?'disabled':'')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h}
-    function tSv(id){var si=getSubSvIds();if(si.indexOf(id)>-1)return;var idx=dr.sv.indexOf(id);if(idx>-1)dr.sv.splice(idx,1);else dr.sv.push(id);renderWiz()}
-    function qB(id){resetDr();if(dr.sv.indexOf(id)===-1)dr.sv.push(id);step=2;renderWiz()}
-
-    function rS2(){var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Escolha o Barbeiro</h2></div><div class="max-w-2xl mx-auto grid bgg2 gap-4 mb-8" style="grid-template-columns:repeat(3,1fr)">';for(var i=0;i<BARBS.length;i++){var b=BARBS[i],s=dr.barber===b.id?'sl':'';h+='<div class="cd '+s+' text-center" onclick="selB(\''+b.id+'\')"><div class="flex justify-center mb-3"><div class="av" style="background:linear-gradient(135deg,'+b.cl+','+b.cl+'88)">'+b.in+'</div></div><h3 class="font-bold text-lg mb-1">'+b.nm+'</h3><div class="flex justify-center gap-0.5 mb-2">';for(var j=0;j<5;j++)h+='<i class="fa-solid fa-star star"></i>';h+='</div><p class="text-xs" style="color:var(--muted)">9:00 — 20:00</p></div>'}h+='</div><div class="flex justify-between"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" '+(dr.barber?'':'disabled')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h}
-    function selB(id){dr.barber=id;dr.time=null;renderWiz()}
-
-    function rS3(){var b=gB(dr.barber),bn=b?b.nm:'';var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Data e Horario</h2><p style="color:var(--muted)">Barbeiro: <strong style="color:var(--accent)">'+bn+'</strong></p></div><div class="max-w-xl mx-auto"><div class="mb-6"><label class="block text-sm font-semibold mb-2" style="color:var(--muted)">Data</label><input type="date" class="fi" min="'+todayStr()+'" max="'+maxDateStr()+'" value="'+(dr.date||'')+'" onchange="selD(this.value)"></div><div><label class="block text-sm font-semibold mb-3" style="color:var(--muted)">Horarios</label>';if(dr.date)h+=rTG();else h+='<p class="text-center py-8" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-2"></i>Selecione uma data</p>';h+='</div></div><div class="flex justify-between mt-8"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" '+(dr.time?'':'disabled')+' onclick="nS()">Proximo <i class="fa-solid fa-arrow-right text-sm"></i></button></div>';return h}
-    function rTG(){var h='<div class="tg grid gap-2" style="grid-template-columns:repeat(6,1fr)">',av=0;for(var i=0;i<SLOTS.length;i++){var t=SLOTS[i],tk=isSlotTaken(dr.barber,dr.date,t),ps=isPastSlot(t,dr.date),un=tk||ps;if(!un)av++;var c='';if(dr.time===t)c='s';else if(un)c='u';h+='<div class="ts '+c+'" '+(un?'':'onclick="selT(\''+t+'\')"')+'>'+t+'</div>'}h+='</div><p class="text-xs mt-3 text-right" style="color:var(--muted)">'+av+' disponive'+(av!==1?'s':'')+'</p>';return h}
-    function selD(v){dr.date=v;dr.time=null;renderWiz()}function selT(t){dr.time=t;renderWiz()}
-
-    function rS4(){var b=gB(dr.barber),si=getSubSvIds(),u=gUser(clientSession),so=[];for(var i=0;i<dr.sv.length;i++){var s=gS(dr.sv[i]);if(s)so.push(s)}var et=calcExtrasTotal(dr.sv);var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Confirmar</h2></div><div class="max-w-lg mx-auto"><div class="cd st mb-5"><div class="flex items-center gap-3 mb-3 pb-3" style="border-bottom:1px solid var(--border)"><div class="cli-av" style="width:40px;height:40px;font-size:.9rem">'+(u?u.name.charAt(0).toUpperCase():'?')+'</div><div><h3 class="font-bold">'+escHtml(u?u.name:'')+'</h3><p class="text-xs" style="color:var(--muted)">@'+escHtml(clientSession||'')+'</p></div></div><div class="flex items-center gap-2 text-sm" style="color:var(--muted)"><i class="fa-solid fa-phone text-xs" style="color:var(--accent)"></i><span>'+escHtml(u?u.phone||'—':'—')+'</span></div></div><div class="cd st mb-5"><div class="flex items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid var(--border)">';if(b)h+='<div class="av" style="background:linear-gradient(135deg,'+b.cl+','+b.cl+'88);width:48px;height:48px;font-size:1.1rem">'+b.in+'</div>';h+='<div><h3 class="font-bold">'+(b?b.nm:'')+'</h3><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtD(dr.date)+'</p></div></div><div class="flex items-center gap-2 mb-4"><i class="fa-regular fa-clock" style="color:var(--accent)"></i><span class="font-bold text-lg">'+dr.time+'</span></div><div class="space-y-2 mb-4 pb-4" style="border-bottom:1px solid var(--border)">';for(var i=0;i<so.length;i++){var s=so[i],inS=si.indexOf(s.id)>-1;h+='<div class="flex justify-between text-sm"><span style="color:var(--muted)">'+s.nm+'</span><span class="font-semibold">';if(inS)h+='<span style="color:var(--ok)">Incluido na assinatura</span>';else h+='R$'+s.pr;h+='</span></div>'}h+='</div><div class="flex justify-between items-center"><span class="font-semibold" style="color:var(--muted)">'+(et>0?'Total':'Total')+'</span><span class="font-bold text-xl" style="color:var(--accent)">R$ '+et+'</span></div></div><div class="flex justify-between"><button class="bo" onclick="pS()"><i class="fa-solid fa-arrow-left text-sm"></i> Voltar</button><button class="bt" onclick="submitBk()"><i class="fa-solid fa-check mr-1"></i> Confirmar</button></div></div>';return h}
-
-    function submitBk(){var u=gUser(clientSession);if(!u)return;var sp=buildSvcPrices(dr.sv),et=calcExtrasTotal(dr.sv);var nb={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sv:dr.sv.slice(),barber:dr.barber,date:dr.date,time:dr.time,name:u.name,phone:u.phone||'',total:et,svcPrices:sp,planId:getActiveSub(clientSession)?getActiveSub(clientSession).planId:null,client:clientSession,status:'confirmado',at:new Date().toISOString()};books.push(nb);save();var b=gB(nb.barber),bn=b?b.nm:'';var mh='<div class="text-center"><div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(62,163,78,.15)"><i class="fa-solid fa-circle-check text-3xl" style="color:var(--ok)"></i></div><h2 class="fd text-2xl font-bold mb-2">Horario Marcado!</h2><div class="text-left cd st mb-5"><div class="space-y-2 text-sm"><div class="flex justify-between"><span style="color:var(--muted)">Barbeiro</span><span class="font-semibold">'+bn+'</span></div><div class="flex justify-between"><span style="color:var(--muted)">Data</span><span class="font-semibold">'+fmtDS(nb.date)+'</span></div><div class="flex justify-between"><span style="color:var(--muted)">Horario</span><span class="font-semibold">'+nb.time+'</span></div>';for(var i=0;i<nb.sv.length;i++){var sv=gS(nb.sv[i]);if(!sv)continue;var pr=nb.svcPrices?nb.svcPrices[sv.id]:sv.pr;mh+='<div class="flex justify-between"><span style="color:var(--muted)">'+sv.nm+'</span><span class="font-semibold">'+(pr===0?'<span style="color:var(--ok)">Incluso</span>':'R$ '+pr)+'</span></div>'}mh+='<div class="flex justify-between pt-2" style="border-top:1px solid var(--border)"><span class="font-semibold" style="color:var(--muted)">Total</span><span class="font-bold" style="color:var(--accent)">R$ '+nb.total+'</span></div></div></div><button class="bt w-full justify-center" onclick="hMod();resetDr();renderWiz()">Fechar</button></div>';mod(mh)}
-
-    /* ===== ASSINATURAS (CLIENTE vs ADMIN THALLES) ===== */
-    function renderSubs(){
-        /* Se Thalles esta logado como barbeiro, mostra admin */
-        if(bs.logged==='thalles'){renderSubAdmin();return}
-        /* Se nao logado, mostra gate */
-        if(!clientSession){document.getElementById('sub-c').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}
-        /* Cliente logado — mostra status */
-        var as=getActiveSub(clientSession);var c=document.getElementById('sub-c');
-        var h='<div class="max-w-lg mx-auto">';
-        if(as){var pl=gP(as.planId);h+='<div class="text-center mb-6"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Sua Assinatura</h2><p style="color:var(--muted)">Plano ativo no momento</p></div>';h+='<div class="cd st mb-6"><div class="flex items-center gap-3 mb-4 pb-4" style="border-bottom:1px solid var(--border)"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-crown text-xl" style="color:var(--accent)"></i></div><div><h3 class="fd text-xl font-bold">'+escHtml(pl?pl.nm:'')+'</h3><p class="text-xs" style="color:var(--muted)">'+escHtml(pl?pl.ds:'')+'</p></div></div><div class="space-y-2 mb-4">';for(var i=0;i<(pl?pl.sv:[]).length;i++){var s=gS((pl?pl.sv:[])[i]);if(s)h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>'+s.nm+' — R$ '+s.pr+'</span></div>'}h+='<div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>Desconto em servicos avulsos</span></div><div class="flex items-center gap-2 text-sm"><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i><span>Horario prioritario</span></div></div><div class="text-center mb-4"><span class="text-sm" style="color:var(--muted)">Desde </span><span class="text-sm font-semibold">'+(as.sd?fmtDS(as.sd):'—')+'</span></div><button class="bo sm w-full justify-center" onclick="showCertModal()"><i class="fa-solid fa-certificate mr-1"></i>Ver Certificado</button></div>';h+='<p class="text-xs text-center" style="color:var(--muted)"><i class="fa-solid fa-info-circle mr-1"></i>Para alteracoes na assinatura, procure o barbeiro Thalles.</p>'}
-        else{h+='<div class="text-center py-12"><div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(212,168,83,.08);border:2px solid var(--border)"><i class="fa-solid fa-crown text-3xl" style="color:var(--muted)"></i></div><h2 class="fd text-2xl font-bold mb-2">Nenhuma Assinatura</h2><p class="text-sm mb-6" style="color:var(--muted)">Assine um plano e ganhe descontos exclusivos em todos os servicos</p><p class="text-xs text-center" style="color:var(--muted)"><i class="fa-solid fa-info-circle mr-1"></i>Procure o barbeiro Thalles para ativar sua assinatura.</p></div>'}
-        h+='</div>';c.innerHTML=h;
-    }
-
-    /* ===== ADMIN DE ASSINATURAS (THALLES) ===== */
-    function renderSubAdmin(){
-        var c=document.getElementById('sub-c');var totalUsers=users.length;
-        var activeSubs=0,pl1=0,pl2=0;for(var i=0;i<subs.length;i++){if(subs[i].active){activeSubs++;if(subs[i].planId==='cabelo_m')pl1++;else pl2++}}
-        var h='<div class="mb-6"><div class="flex items-center gap-3 mb-1"><div class="av" style="background:linear-gradient(135deg,#B85C5C,#B85C5C88);width:48px;height:48px;font-size:1.1rem">TH</div><div><h2 class="fd text-xl font-bold">Painel de Assinaturas</h2><p class="text-xs" style="color:var(--muted)">Gerenciamento administrativo</p></div></div>';
-        h+='<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 admin-stats"><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+totalUsers+'</p><p class="text-xs" style="color:var(--muted)">Clientes cadastrados</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--ok)">'+activeSubs+'</p><p class="text-xs" style="color:var(--muted)">Assinantes ativos</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+pl1+'</p><p class="text-xs" style="color:var(--muted)">So Cabelo</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+pl2+'</p><p class="text-xs" style="color:var(--muted)">Cabelo + Barba</p></div></div>';
-        h+='<div class="mb-4"><input type="text" class="fi" id="admin-search" placeholder="Buscar por nome ou usuario..." oninput="renderSubAdminList()"></div>';
-        h+='<div id="admin-cl-list"></div>';
-        c.innerHTML=h;renderSubAdminList();
-    }
-
-    function renderSubAdminList(){
-        var q=document.getElementById('admin-search');var search=q?q.value.trim().toLowerCase():'';
-        var sorted=users.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
-        var el=document.getElementById('admin-cl-list');if(!el)return;
-        if(sorted.length===0){el.innerHTML='<p class="text-center py-8 text-sm" style="color:var(--muted)">Nenhum cliente cadastrado</p>';return}
-        var h='';
-        for(var i=0;i<sorted.length;i++){
-            var u=sorted[i];var as=getActiveSub(u.username);
-            if(search&&u.name.toLowerCase().indexOf(search)===-1&&u.username.indexOf(search)===-1)continue;
-            var init=u.name.charAt(0).toUpperCase();
-            h+='<div class="admin-cl mb-2"><div class="admin-cl-av">'+init+'</div><div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><h4 class="font-bold text-sm">'+escHtml(u.name)+'</h4>';
-            if(as){var pl=gP(as.planId);h+='<span class="bgg bgn"><i class="fa-solid fa-crown" style="font-size:.5rem"></i> '+escHtml(pl?pl.nm:'')+'</span>'}else{h+='<span class="bgg brd"><i class="fa-solid fa-xmark" style="font-size:.5rem"></i> Sem assinatura</span>'}
-            h+='</div><p class="text-xs" style="color:var(--muted)">@'+escHtml(u.username)+(u.phone?' — '+escHtml(u.phone):'')+'</p></div>';
-            h+='<div class="flex gap-1 flex-shrink-0"><button class="bo sm" onclick="adminViewClient(\''+u.username+'\')"><i class="fa-solid fa-eye"></i></button>';
-            if(as)h+='<button class="bo sm bd" onclick="adminCancelSub(\''+as.id+'\')"><i class="fa-solid fa-xmark"></i></button>';
-            else h+='<button class="bo sm" onclick="adminAddSub(\''+u.username+'\')"><i class="fa-solid fa-plus"></i></button>';
-            h+='</div></div>';
-        }
-        el.innerHTML=h;
-    }
-
-    function adminViewClient(un){
-        var u=gUser(un);if(!u)return;var as=getActiveSub(un);
-        var h='<div class="text-center mb-4"><div class="admin-cl-av mx-auto mb-2" style="width:56px;height:56px;font-size:1.4rem">'+u.name.charAt(0).toUpperCase()+'</div><h3 class="fd text-lg font-bold">'+escHtml(u.name)+'</h3><p class="text-xs" style="color:var(--muted)">@'+escHtml(u.username)+'</p></div>';
-        h+='<div class="cd st mb-4"><div class="space-y-0"><div class="info-row"><span class="text-sm" style="color:var(--muted)">Telefone</span><span class="text-sm font-semibold">'+escHtml(u.phone||'—')+'</span></div>';
-        if(as){var pl=gP(as.planId);h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Assinatura</span><span class="bgg bgn"><i class="fa-solid fa-circle-check" style="font-size:.5rem"></i> '+escHtml(pl?pl.nm:'')+'</span></div><div class="info-row"><span class="text-sm" style="color:var(--muted)">Desde</span><span class="text-sm font-semibold">'+(as.sd?fmtDS(as.sd):'—')+'</span></div>';
-            h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Servicos inclusos</span><span class="text-sm font-semibold">'+(pl?pl.sv.map(function(sid){var s=gS(sid);return s?s.nm:''}).filter(Boolean).join(', '):'—')+'</span></div>'}
-        else{h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Assinatura</span><span class="text-sm" style="color:var(--muted)">Nenhuma</span></div>'}
-        /* Agendamentos */
-        var uBooks=books.filter(function(b){return b.client===un&&b.status==='confirmado'}).sort(function(a,b){return(b.date+a.time).localeCompare(a.date+b.time)});
-        h+='<div class="info-row"><span class="text-sm" style="color:var(--muted)">Agendamentos</span><span class="text-sm font-semibold">'+uBooks.length+' ativo'+(uBooks.length!==1?'s':'')+'</span></div>';
+    else if(bs.finTab==='assinaturas'){
+        h+='<div class="grid grid-cols-2 gap-3 mb-6 admin-stats"><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--accent)">'+f.aS+'</p><p class="text-xs" style="color:var(--muted)">Ativas</p></div><div class="admin-stat"><p class="text-2xl font-bold" style="color:var(--ok)">R$ '+f.tA.toFixed(2)+'</p><p class="text-xs" style="color:var(--muted)">Total/mes</p></div></div>';
+        h+='<div class="fin-card mb-4"><h3 class="font-bold mb-3">Por Plano</h3><div class="space-y-3">';
+        for(var i=0;i<PLANS.length;i++){var pl=PLANS[i],cnt=f.plC[pl.id]||0,subT=cnt*pl.pr;h+='<div class="p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><div style="display:flex;justify-content:space-between;align-items:center"><div><h4 class="font-bold">'+pl.nm+'</h4><p class="text-xs" style="color:var(--muted)">R$ '+pl.pr+'/mes — '+cnt+' assinante'+(cnt!==1?'s':'')+'</p></div><p class="font-bold" style="color:var(--accent)">R$ '+subT.toFixed(2)+'</p></div></div>'}
         h+='</div></div>';
-        h+='<div class="flex gap-2"><button class="bo flex-1 justify-center" onclick="hMod();renderSubAdmin()">Voltar</button>';
-        if(as)h+='<button class="bo flex-1 justify-center" onclick="adminCancelSub(\''+as.id+'\');hMod();renderSubAdmin()">Cancelar Assinatura</button>';
-        else h+='<button class="bt flex-1 justify-center" onclick="adminAddSub(\''+un+'\');hMod();renderSubAdmin()">Ativar Assinatura</button>';
-        h+='</div>';mod(h);
+        h+='<div class="fin-card"><h3 class="font-bold mb-3">Detalhamento por Assinante</h3><div style="display:flex;flex-direction:column;gap:.5rem;max-height:400px;overflow-y:auto">';
+        var acSubs=subs.filter(function(s){return s.active});
+        if(!acSubs.length)h+='<p class="text-sm text-center py-4" style="color:var(--muted)">Nenhum assinante ativo</p>';
+        for(var i=0;i<acSubs.length;i++){var s=acSubs[i],u=gUser(s.client),pl=gP(s.planId);if(!pl)continue;h+='<div class="p-3 rounded-lg" style="background:var(--bg);border:1px solid var(--border)"><div style="display:flex;justify-content:space-between;align-items:center"><div><p class="font-bold text-sm">'+esc(u?u.name:'?')+'</p><p class="text-xs" style="color:var(--muted)">'+pl.nm+' — Desde '+(s.sd?fmtDS(s.sd):'—')+'</p></div><p class="font-bold text-sm" style="color:var(--ok)">R$ '+pl.pr+'</p></div></div>'}
+        h+='</div></div>';
     }
+    c.innerHTML=h;
+}
 
-    function adminAddSub(un){
-        var u=gUser(un);if(!u){toast('Cliente nao encontrado','error');return}
-        if(getActiveSub(un)){toast('Cliente ja possui assinatura ativa','error');return}
-        var h='<div class="text-center mb-5"><div class="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(212,168,83,.12)"><i class="fa-solid fa-crown text-2xl" style="color:var(--accent)"></i></div><h2 class="fd text-xl font-bold">Ativar Assinatura</h2><p class="text-sm" style="color:var(--muted)">Cliente: <strong style="color:var(--fg)">'+escHtml(u.name)+'</strong></p></div>';
-        h+='<div class="space-y-3 mb-5">';
-        for(var i=0;i<PLANS.length;i++){var p=PLANS[i];h+='<div class="cd st '+(p.ft?'feat':'')+'" style="'+(p.ft?'':'cursor:pointer')+'" onclick="doAdminAddSub(\''+un+'\',\''+p.id+'\')"><div class="mb-2">';if(p.ft)h+='<span class="bgg bgd" style="position:absolute;top:0;right:0;border-radius:0 0 0 14px">POPULAR</span>';h+='<h3 class="fd text-lg font-bold mb-1">'+p.nm+'</h3><p class="text-xs" style="color:var(--muted)">'+p.ds+'</p></div><div class="mb-3"><span class="text-sm align-top" style="color:var(--muted)">R$</span><span class="fd text-3xl font-black" style="color:var(--accent)">'+p.pr+'</span><span class="text-sm" style="color:var(--muted)">/mes</span></div><div class="space-y-1 text-sm">';for(var j=0;j<p.sv.length;j++){var s=gS(p.sv[j]);if(s)h+='<div><i class="fa-solid fa-check text-xs" style="color:var(--ok)"></i> '+s.nm+'</div>'}h+='</div></div>'}
-        h+='</div><button class="bo w-full justify-center" onclick="hMod();renderSubAdmin()">Cancelar</button>';
-        mod(h);
-    }
+/* ============ PARTICULAS ============ */
+function initP(){var c=document.getElementById('pc');for(var i=0;i<8;i++){var p=document.createElement('div');p.className='pf';var sz=2+Math.random()*3;p.style.width=sz+'px';p.style.height=sz+'px';p.style.left=Math.random()*100+'%';p.style.bottom='-10px';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.animationDelay=(Math.random()*10)+'s';c.appendChild(p)}}
 
-    function doAdminAddSub(un,pid){
-        var p=gP(pid);if(!p)return;
-        subs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),client:un,planId:pid,sv:p.sv.slice(),active:true,sd:todayStr()});
-        save();hMod();toast('Assinatura "'+p.nm+'" ativada para '+gUser(un).name+'!','success');renderSubAdmin();
-    }
-
-    function adminCancelSub(sid){
-        for(var i=0;i<subs.length;i++){if(subs[i].id===sid){subs[i].active=false;break}}
-        save();toast('Assinatura cancelada','error');renderSubAdmin();
-    }
-
-    /* ===== MEUS HORARIOS ===== */
-    function renderMeusHorarios(){if(!clientSession){document.getElementById('bk-c').innerHTML=clientGateHTML();setTimeout(function(){var el=document.getElementById('gate-user');if(el)el.focus()},50);return}
-        var sorted=books.slice().reverse().filter(function(b){return b.client===clientSession});var c=document.getElementById('bk-c');
-        var h='<div class="text-center mb-8"><h2 class="fd text-2xl md:text-3xl font-bold mb-2">Meus Horarios</h2><p style="color:var(--muted)">'+sorted.length+' agendamento'+(sorted.length!==1?'s':'')+'</p></div>';
-        if(sorted.length===0)h+='<div class="text-center py-16"><i class="fa-regular fa-calendar-xmark text-4xl mb-4" style="color:var(--muted)"></i><p style="color:var(--muted)">Nenhum agendamento</p><button class="bt mt-4" onclick="go(\'agendar\')">Agendar</button></div>';
-        else{h+='<div class="max-w-2xl mx-auto space-y-3">';for(var i=0;i<sorted.length;i++){var b=sorted[i],br=gB(b.barber),bn=br?br.nm:'',bc=br?br.cl:'#666',bi=br?br.in:'?';var ic=b.status==='cancelado',isS=b.planId&&gP(b.planId),ps=b.svcPrices||{},psIds=isS?isS.sv:[];
-            h+='<div class="bc'+(ic?' cn':'')+'"><div class="flex items-start justify-between gap-3"><div class="flex items-start gap-3"><div class="av" style="background:linear-gradient(135deg,'+bc+','+bc+'88);width:44px;height:44px;font-size:.95rem;margin-top:2px">'+bi+'</div><div><div class="flex items-center gap-2 mb-1 flex-wrap"><h3 class="font-bold">'+bn+'</h3>';if(isS)h+='<span class="bgg bgd"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Ass.</span>';if(ic)h+='<span class="bgg brd">Cancelado</span>';else h+='<span class="bgg bgn">Confirmado</span>';h+='</div><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtDS(b.date)+' <i class="fa-regular fa-clock ml-2 mr-1"></i>'+b.time+'</p><div class="mt-1">';for(var j=0;j<b.sv.length;j++){var sv=gS(b.sv[j]);if(!sv)continue;var pr=ps[sv.id]!==undefined?ps[sv.id]:sv.pr;if(j>0)h+='<span class="mx-1" style="color:var(--border)">|</span>';if(pr===0||psIds.indexOf(sv.id)>-1)h+='<span class="text-sm" style="color:var(--ok)">'+sv.nm+' — Incluido</span>';else h+='<span class="text-sm" style="color:var(--muted)">'+sv.nm+'</span><span class="text-sm font-semibold ml-1" style="color:var(--accent)">R$ '+pr+'</span>'}h+='</div><p class="text-sm mt-1"><span style="color:var(--muted)">Valor: </span>';if(b.total>0)h+='<strong style="color:var(--accent)">R$ '+b.total+'</strong>';else h+='<strong style="color:var(--ok)">Incluso</strong>';h+='</p></div></div>';if(!ic)h+='<button class="bo sm bd flex-shrink-0" onclick="cancelBkP(\''+b.id+'\')"><i class="fa-solid fa-xmark"></i></button>';h+='</div></div>'}h+='</div>'}c.innerHTML=h}
-    function cancelBkP(id){var b=books.find(function(x){return x.id===id});if(!b)return;mod('<div class="text-center"><div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(201,68,68,.12)"><i class="fa-solid fa-triangle-exclamation text-2xl" style="color:var(--err)"></i></div><h2 class="fd text-xl font-bold mb-2">Cancelar?</h2><p class="text-sm mb-5" style="color:var(--muted)">'+(gB(b.barber)?gB(b.barber).nm:'')+' — '+fmtDS(b.date)+' as '+b.time+'</p><div class="flex gap-3"><button class="bo flex-1 justify-center" onclick="hMod()">Manter</button><button class="bt flex-1 justify-center" style="background:var(--err)" onclick="doCancelBk(\''+id+'\')">Cancelar</button></div></div>')}
-    function doCancelBk(id){var b=books.find(function(x){return x.id===id});if(b)b.status='cancelado';save();hMod();toast('Cancelado','error');renderMeusHorarios()}
-
-    /* ===== AREA DO BARBEIRO ===== */
-    function renderBarbeiro(){var c=document.getElementById('bar-c');if(!bs.logged){c.innerHTML=barbGateHTML();setTimeout(function(){var el=document.getElementById('barb-gate-user');if(el)el.focus()},50);return}var barber=gB(bs.logged);if(!barber){bs.logged=null;renderBarbeiro();return}
-        var myBooks=books.filter(function(x){return x.barber===bs.logged}),tdy=todayStr();
-        var tB=myBooks.filter(function(x){return x.date===tdy&&x.status==='confirmado'}).sort(function(a,c){return a.time.localeCompare(c.time)});
-        var fB=myBooks.filter(function(x){return x.date>tdy&&x.status==='confirmado'}).sort(function(a,c){return a.date.localeCompare(c.date)||a.time.localeCompare(c.time)});
-        var aB=myBooks.filter(function(x){return x.status==='confirmado'}).sort(function(a,c){return a.date.localeCompare(c.date)||a.time.localeCompare(c.time)});
-        var fl=bs.date?aB.filter(function(x){return x.date===bs.date}):aB;
-        var h='<div class="flex items-center justify-between mb-6 flex-wrap gap-3"><div class="flex items-center gap-3"><div class="av" style="background:linear-gradient(135deg,'+barber.cl+','+barber.cl+'88);width:48px;height:48px;font-size:1.1rem">'+barber.in+'</div><div><h2 class="fd text-xl font-bold">'+barber.nm+'</h2><p class="text-xs" style="color:var(--muted)">Painel</p></div></div><button class="bo sm" onclick="barbLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sair</button></div>';
-        h+='<div class="grid grid-cols-3 gap-3 mb-8 stats-grid"><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+tB.length+'</p><p class="text-xs" style="color:var(--muted)">Hoje</p></div><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+fB.length+'</p><p class="text-xs" style="color:var(--muted)">Futuros</p></div><div class="cd st text-center" style="padding:1rem"><p class="text-2xl font-bold" style="color:var(--accent)">'+aB.length+'</p><p class="text-xs" style="color:var(--muted)">Total ativos</p></div></div>';
-        h+='<div class="mb-6"><label class="block text-sm font-semibold mb-2" style="color:var(--muted)">Filtrar</label><div class="flex gap-2 flex-wrap"><button class="tbn '+(bs.date===null?'on':'')+'" onclick="barbSF(null)">Todos</button><button class="tbn '+(bs.date===tdy?'on':'')+'" onclick="barbSF(\''+tdy+'\')">Hoje</button><input type="date" class="fi" style="width:auto;max-width:180px;padding:.5rem .8rem;font-size:.82rem" value="'+(bs.date||'')+'" min="'+tdy+'" max="'+maxDateStr()+'" onchange="barbSF(this.value)"><button class="tbn" onclick="barbSF(null)"><i class="fa-solid fa-xmark"></i></button></div></div>';
-        var lb='Horarios';if(bs.date)lb+=' de '+fmtDS(bs.date);h+='<div><h3 class="font-bold mb-3">'+lb+'</h3>';
-        if(fl.length===0)h+='<div class="text-center py-12 cd st"><p style="color:var(--muted)">Nenhum agendamento</p></div>';
-        else{h+='<div class="space-y-3">';for(var i=0;i<fl.length;i++){var x=fl[i],sp=x.svcPrices||{},psI=(x.planId&&gP(x.planId))?gP(x.planId).sv:[],iS=x.planId&&x.planId!==null&&x.planId!==undefined,iT=x.date===tdy;
-            h+='<div class="bc"><div class="flex items-start justify-between gap-3"><div><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="font-bold">'+x.time+'</span>';if(iT)h+='<span class="bgg bgd">Hoje</span>';if(iS)h+='<span class="bgg bgd"><i class="fa-solid fa-crown" style="font-size:.55rem"></i> Ass.</span>';h+='</div><p class="text-sm" style="color:var(--muted)"><i class="fa-regular fa-calendar mr-1"></i>'+fmtDS(x.date)+'</p>';
-            h+='<p class="text-sm mt-1"><i class="fa-solid fa-user mr-1 text-xs" style="color:var(--accent)"></i><strong>'+escHtml(x.name)+'</strong>';if(x.phone)h+=' <span style="color:var(--muted)">— '+escHtml(x.phone)+'</span>';if(x.client)h+=' <span class="bgg bgd" style="font-size:.6rem">@'+escHtml(x.client)+'</span>';h+='</p><div class="mt-1">';for(var j=0;j<x.sv.length;j++){var sv=gS(x.sv[j]);if(!sv)continue;var pr=sp[sv.id]!==undefined?sp[sv.id]:sv.pr;if(j>0)h+='<span class="mx-1" style="color:var(--border)">|</span>';if(pr===0||psI.indexOf(sv.id)>-1)h+='<span class="text-sm" style="color:var(--ok)">'+sv.nm+' — Incluido</span>';else{h+='<span class="text-sm" style="color:var(--muted)">'+sv.nm+'</span><span class="text-sm font-semibold ml-1" style="color:var(--accent)">R$'+pr+'</span>'}}h+='</div><p class="text-sm mt-1"><span style="color:var(--muted)">Valor: </span>';if(x.total>0)h+='<strong style="color:var(--accent)">R$'+x.total+'</strong>';else h+='<strong style="color:var(--ok)">Incluso</strong>';h+='</p></div><button class="bo sm bd flex-shrink-0" onclick="barbCP(\''+x.id+'\')"><i class="fa-solid fa-xmark"></i></button></div></div>'}h+='</div>'}h+='</div>';c.innerHTML=h;
-    }
-    function barbLogout(){bs.logged=null;bs.date=null;toast('Saiu do painel','info');renderBarbeiro()}
-    function barbSF(val){bs.date=(val==='')?null:val;renderBarbeiro()}
-    function barbCP(id){var b=books.find(function(x){return x.id===id});if(!b)return;mod('<div class="text-center"><div class="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(201,68,68,.12)"><i class="fa-solid fa-triangle-exclamation text-2xl" style="color:var(--err)"></i></div><h2 class="fd text-xl font-bold mb-2">Cancelar?</h2><p class="text-sm mb-5" style="color:var(--muted)">'+escHtml(b.name)+' — '+fmtDS(b.date)+' as '+b.time+'</p><div class="flex gap-3"><button class="bo flex-1 justify-center" onclick="hMod()">Manter</button><button class="bt flex-1 justify-center" style="background:var(--err)" onclick="barbDC(\''+id+'\')">Cancelar</button></div></div>')}
-    function barbDC(id){var b=books.find(function(x){return x.id===id});if(b)b.status='cancelado';save();hMod();toast('Cancelado','error');renderBarbeiro()}
-
-    /* ===== PARTICULAS ===== */
-    function initP(){var c=document.getElementById('pc');for(var i=0;i<10;i++){var p=document.createElement('div');p.className='pf';var sz=2+Math.random()*3;p.style.width=sz+'px';p.style.height=sz+'px';p.style.left=Math.random()*100+'%';p.style.bottom='-10px';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.animationDelay=(Math.random()*10)+'s';c.appendChild(p)}}
-
-    /* ===== INIT ===== */
-    load();initP();renderClientArea();renderWiz();
-    </script>
+/* ============ INIT ============ */
+load();initP();renderCA();renderWiz();
+</script>
 </body>
 </html>
